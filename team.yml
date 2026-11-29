@@ -16,20 +16,22 @@
 # Prompts are markdown files; {sample} inside one is replaced by 20 clean reference rows.
 # The referee reads the last JSON array in each reply. Ids are never the model's to change.
 
-name: small-batches
-# The stock team with one change: batches of 5 instead of 10. On the reference machine that
-# alone took the cleaner from 21 lost rows to 0. Start here, then try a second model, a route,
-# a vote on the category column, or your own prompts. See teams/triage-and-route.yml for an
-# architecture that lost, and why.
+name: conservative-local
+# The same two stages as the starter, the same model, the same batch size: a map stage that
+# cleans and a verify stage that checks. What changed is the prompts. They ask for minimal
+# repair: a cell that is already valid is copied verbatim, only clearly malformed cells are
+# rewritten, and a questionable cell is left alone instead of guessed. Breaking a clean cell
+# costs as much as a dirty cell it never fixes, so the prompts aim at net repair.
+# prompts/clean.md and prompts/check.md stay untouched as the baseline reference.
 stages:
   - name: clean
     type: map
     model: qwen2.5:3b
     batch: 5
-    prompt: prompts/clean.md
+    prompt: prompts/conservative-clean.md
 
   - name: check
     type: verify
     model: qwen2.5:3b
     batch: 5
-    prompt: prompts/check.md
+    prompt: prompts/conservative-check.md
