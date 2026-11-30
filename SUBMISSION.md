@@ -5,29 +5,75 @@ goes in the DoraHacks form, not here: this file is public.
 
 ## 1. Fight card
 
-Paste your `fight-card.md` here. Its "Requests served locally" row must show 100% for your team, the official
-stock sha256 `13571dac3037`, and a clean answer-key check in the Integrity section. Run it on a second seed too if you can; judges like a delta that holds.
+Both cards below passed the organizer's own gate before they were pasted here:
 
-Below is the card from the scored configuration that has actually run in this environment, on
-`SEED=12345 ROWS=50 PRESET=medium`, run directory `runs/20261128T052128777857Z`, git `5b04833`, with
-a dirty working tree (the team file and the two prompts are the changes). Its team sha256 is
-`00d1b212c177`, which is the sha256 of the `team.yml` and the two prompt files in this repo, so the
-card and the files match. [VERIFIED: local file fight-card.md]
+```
+$ uv run fight.py check-card
+fight-card.json: PASS. Referee commit is on main, hashes match, local, scored config, no answer-key flags. Now rerun it.
+exit=0
+```
 
-Two things to say about these cards in the feedback answers. First, this team scored 56.8% and
-59.4% net repair on the two seeds, with 4 and 3 clean cells broken, 0 and 1 failed requests, 0 real
-rows dropped and 0 junk rows kept in both. Second, the stock team lost 2 requests to gateway
-timeouts on the first seed and 8 on the second, which is where its 71 rows lost or garbled come
-from, so the headline deltas of +33.3 and +47.8 points are mostly the machine and not the prompts.
-On the two 20 row runs, where both teams kept all their requests, the same team scored 63.9% and
-69.4% against the stock team's 50.0% and 55.6%. [VERIFIED: local file docs/AUDIT.md]
+They are the apples-to-apples pair. On both seeds the stock team and this team ran on the same
+messy file, on the same machine, in the same fight, and **neither side lost a request**, so the
+deltas below are the prompts and not a machine that fell over. [VERIFIED: local file
+runs/20261130T092759050899Z/fight-card.json]
 
-**Seed 12345, `ROWS=50 PRESET=medium`, run directory `runs/20261128T052128777857Z`:**
+| | seed 12345 | seed 67890 |
+|---|---|---|
+| this team, net repair | **50.6%** | **63.8%** |
+| stock team, net repair | 24.7% | 49.3% |
+| delta in points | **+25.9** | **+14.5** |
+| dirty cells fixed, this team | 48 / 81 | 44 / 69 |
+| dirty cells fixed, stock | 44 / 81 | 36 / 69 |
+| clean cells broken, this team | 7 | 0 |
+| clean cells broken, stock | 24 | 2 |
+| cells exactly right, this team | 81.2% | 88.0% |
+| cells exactly right, stock | 77.0% | 86.0% |
+| failed requests, stock / this team | 0 / 0 | 0 / 0 |
+| request seconds, stock / this team | 4383.1 / 6466.4 | 7329.0 / 10677.0 |
+| requests, stock / this team | 12 / 24 | 12 / 23 |
+| net repair per GB, this team | 26.2 | 33.1 |
+| requests served locally | 100% | 100% |
+
+Absolute repair rate per column, the share of the dirty cells in that column that were repaired.
+Stock against this team:
+
+| column | seed 12345 | seed 67890 |
+|---|---|---|
+| date | 80.0% / 75.0% | 88.2% / 88.2% |
+| vendor | 29.4% / 41.2% | 0.0% / 23.1% |
+| amount | 53.8% / 69.2% | 90.0% / 100.0% |
+| category | 46.4% / 50.0% | 31.6% / 52.6% |
+| note | 100.0% / 100.0% | 60.0% / 60.0% |
+
+The two cards are the `team.yml` and the two prompt files in this repo: the team sha256 on both is
+`00d1b212c177`, the stock sha256 is the official `13571dac3037`, the model digest is the official
+`357c53fb659c` for `qwen2.5:3b`, and the answer-key check on both is clean. [VERIFIED: local file
+docs/FACTS.md]
+
+Two earlier cards from this project exist under `runs/` and are **not** the ones being submitted:
+`runs/20261128T052128777857Z` and `runs/20261128T155020358454Z`. On this laptop the stock team
+lost 2 requests on the first and 8 on the second to the gateway's provider timeout, and the
+organizer's gate rejects both:
+
+```
+$ uv run fight.py check-card runs/20261128T052128777857Z/fight-card.json
+fight-card.json: FAIL
+  - stock team had 2 failed request(s); its score may be depressed
+exit=2
+```
+
+The cause was the machine, not the team file: this Windows laptop's sleep timers were not all off,
+and the gateway loses the provider connection when the host sleeps. The fix was the power settings
+(`powercfg`), not a prompt change, and after it the stock side kept all of its requests on all
+three fights of the final round. [VERIFIED: local file docs/AUDIT.md]
+
+**Seed 12345, `ROWS=50 PRESET=medium`, run directory `runs/20261130T092759050899Z`:**
 
 ```markdown
 # Fight card: Otari Fight Night
 
-**conservative-local** beat the stock team by **+33.3 points**: net repair 56.8% vs 23.5% on 50 rows (58 messy, 81 problems), preset `medium`. Generated 2026-11-28T12:02:33+00:00.
+**conservative-local** beat the stock team by **+25.9 points**: net repair 50.6% vs 24.7% on 50 rows (58 messy, 81 problems), preset `medium`. Generated 2026-11-30T12:48:24+00:00.
 
 Net repair = (dirty cells fixed - clean cells broken) / dirty cells. An untouched file scores 0. Removing duplicates and junk earns nothing (the referee can do that); keeping them costs.
 
@@ -37,7 +83,7 @@ Net repair = (dirty cells fixed - clean cells broken) / dirty cells. An untouche
 - CPU: Intel(R) Core(TM) i7-5500U CPU @ 2.40GHz
 - RAM: 9 GB
 - GPU: none detected
-- Ollama 0.40.18, Otari 0.54.0 at http://localhost:8000
+- Ollama 0.40.18, Otari unknown at http://localhost:8000
 
 ## Stock vs your team
 
@@ -45,58 +91,58 @@ Net repair = (dirty cells fixed - clean cells broken) / dirty cells. An untouche
 |---|---|---|
 | Team file | `teams/stock.yml` | `team.yml` |
 | Models | `qwen2.5:3b` | `qwen2.5:3b` |
-| Net repair | 23.5% | **56.8%** (+33.3) |
-| Problems fixed | 41 / 81 | 50 / 81 |
-| Clean cells broken | 22 | 4 |
-| Cells exactly right (reference) | 75.8% | 81.2% |
-| Duplicates kept | 1 | 4 |
+| Net repair | 24.7% | **50.6%** (+25.9) |
+| Problems fixed | 44 / 81 | 48 / 81 |
+| Clean cells broken | 24 | 7 |
+| Cells exactly right (reference) | 77.0% | 81.2% |
+| Duplicates kept | 0 | 3 |
 | Real rows dropped | 0 | 0 |
-| Junk rows kept | 3 | 0 |
-| Rows a model lost or garbled (kept as-is) | 29 | 1 |
-| Failed requests (timeouts, gateway errors) | 2 | 0 |
-| Real rows a model tried to delete (refused) | 18 | 35 |
-| Request seconds (including failures) | 6370.4 | 13924.4 |
+| Junk rows kept | 3 | 1 |
+| Rows a model lost or garbled (kept as-is) | 16 | 1 |
+| Failed requests (timeouts, gateway errors) | 0 | 0 |
+| Real rows a model tried to delete (refused) | 31 | 36 |
+| Request seconds (including failures) | 4383.1 | 6466.4 |
 | Requests | 12 | 24 |
 | Model weights loaded | 1.93 GB | 1.93 GB |
-| Net repair per GB | 12.2 | 29.4 |
+| Net repair per GB | 12.8 | 26.2 |
 | Requests served locally | 100% | 100% |
 
-Repair rate per column, stock: date 65.0%, vendor 23.5%, amount 84.6%, category 35.7%, note 100.0%
+Repair rate per column, stock: date 80.0%, vendor 29.4%, amount 53.8%, category 46.4%, note 100.0%
 
-Repair rate per column, yours: date 75.0%, vendor 47.1%, amount 76.9%, category 50.0%, note 100.0%
+Repair rate per column, yours: date 75.0%, vendor 41.2%, amount 69.2%, category 50.0%, note 100.0%
 
 ## Otari usage (from the gateway's own log, per team key)
 
 | | stock | yours |
 |---|---|---|
 | Requests | 12 | 24 |
-| Errors | 2 | 0 |
-| Prompt tokens | 14712 | 48383 |
-| Completion tokens | 5258 | 6801 |
-| Avg gateway latency (ms) | 523830 | 574046 |
+| Errors | 0 | 0 |
+| Prompt tokens | 17570 | 48387 |
+| Completion tokens | 6693 | 6842 |
+| Avg gateway latency (ms) | 364581 | 267790 |
 | Cost | $0.00 | $0.00 |
 
 ## Your team, stage by stage
 
 | Stage | Model | Requests | Rows | Seconds | Rows lost or garbled | Failed requests |
 |---|---|---|---|---|---|---|
-| clean | qwen2.5:3b | 12 | 58 | 3996.8 | 1 | 0 |
-| check | qwen2.5:3b | 12 | 56 | 9927.6 | 0 | 0 |
+| clean | qwen2.5:3b | 12 | 58 | 3366.3 | 1 | 0 |
+| check | qwen2.5:3b | 12 | 56 | 3100.1 | 0 | 0 |
 
 ### Where the work went
 
 | Stage | Prompt tokens | Completion tokens | Token share | Request time share | Providers (requests) |
 |---|---|---|---|---|---|
-| clean | 24037 | 3490 | 49.9% | 28.7% | ollama: 12 |
-| check | 24346 | 3311 | 50.1% | 71.3% | ollama: 12 |
+| clean | 24037 | 3499 | 49.9% | 52.1% | ollama: 12 |
+| check | 24350 | 3343 | 50.1% | 47.9% | ollama: 12 |
 
-Most request time: **check** (71.3%). Most tokens: **check** (50.1%).
+Most request time: **clean** (52.1%). Most tokens: **check** (50.1%).
 
 These shares measure cost, not quality: to see whether a stage earns its place, remove or swap it and rerun on the same seed. Request time sums model calls, failed ones included; it is not wall-clock time. Providers come from Otari's response headers; a failed request has none and shows as unknown.
 
 ## Integrity (what the organizers check against the rerun)
 
-- Referee code sha256 `f8ffb651e804`, git `5b04833`
+- Referee code sha256 `f8ffb651e804`, git `c90c3df`
 - Model digests from Ollama: `qwen2.5:3b` 357c53fb659c
 - Otari reached Ollama at `http://172.24.20.19:11434`
 - Prompt bytes: stock 1746, yours 8521
@@ -107,12 +153,12 @@ These shares measure cost, not quality: to see whether a stage earns its place, 
 `TEAM=team.yml SEED=12345 PRESET=medium ROWS=50 make fight`. Messy file sha256 `4dfac1d1a095`. Team file sha256 `00d1b212c177`, stock `13571dac3037`.
 ```
 
-**Seed 67890, `ROWS=50 PRESET=medium`, run directory `runs/20261128T155020358454Z`:**
+**Seed 67890, `ROWS=50 PRESET=medium`, run directory `runs/20261130T003012303091Z`:**
 
 ```markdown
 # Fight card: Otari Fight Night
 
-**conservative-local** beat the stock team by **+47.8 points**: net repair 59.4% vs 11.6% on 50 rows (56 messy, 69 problems), preset `medium`. Generated 2026-11-29T01:55:48+00:00.
+**conservative-local** beat the stock team by **+14.5 points**: net repair 63.8% vs 49.3% on 50 rows (56 messy, 69 problems), preset `medium`. Generated 2026-11-30T09:15:38+00:00.
 
 Net repair = (dirty cells fixed - clean cells broken) / dirty cells. An untouched file scores 0. Removing duplicates and junk earns nothing (the referee can do that); keeping them costs.
 
@@ -130,58 +176,58 @@ Net repair = (dirty cells fixed - clean cells broken) / dirty cells. An untouche
 |---|---|---|
 | Team file | `teams/stock.yml` | `team.yml` |
 | Models | `qwen2.5:3b` | `qwen2.5:3b` |
-| Net repair | 11.6% | **59.4%** (+47.8) |
-| Problems fixed | 10 / 69 | 44 / 69 |
-| Clean cells broken | 2 | 3 |
-| Cells exactly right (reference) | 75.6% | 85.6% |
-| Duplicates kept | 0 | 3 |
+| Net repair | 49.3% | **63.8%** (+14.5) |
+| Problems fixed | 36 / 69 | 44 / 69 |
+| Clean cells broken | 2 | 0 |
+| Cells exactly right (reference) | 86.0% | 88.0% |
+| Duplicates kept | 0 | 1 |
 | Real rows dropped | 0 | 0 |
 | Junk rows kept | 0 | 0 |
-| Rows a model lost or garbled (kept as-is) | 71 | 5 |
-| Failed requests (timeouts, gateway errors) | 8 | 1 |
-| Real rows a model tried to delete (refused) | 24 | 32 |
-| Request seconds (including failures) | 12532.3 | 10074.8 |
+| Rows a model lost or garbled (kept as-is) | 2 | 0 |
+| Failed requests (timeouts, gateway errors) | 0 | 0 |
+| Real rows a model tried to delete (refused) | 44 | 38 |
+| Request seconds (including failures) | 7329.0 | 10677.0 |
 | Requests | 12 | 23 |
 | Model weights loaded | 1.93 GB | 1.93 GB |
-| Net repair per GB | 6.0 | 30.8 |
+| Net repair per GB | 25.5 | 33.1 |
 | Requests served locally | 100% | 100% |
 
-Repair rate per column, stock: date 23.5%, vendor 7.7%, amount 30.0%, category 5.3%, note 10.0%
+Repair rate per column, stock: date 88.2%, vendor 0.0%, amount 90.0%, category 31.6%, note 60.0%
 
-Repair rate per column, yours: date 94.1%, vendor 15.4%, amount 100.0%, category 52.6%, note 60.0%
+Repair rate per column, yours: date 88.2%, vendor 23.1%, amount 100.0%, category 52.6%, note 60.0%
 
 ## Otari usage (from the gateway's own log, per team key)
 
 | | stock | yours |
 |---|---|---|
 | Requests | n/a | 23 |
-| Errors | n/a | 1 |
-| Prompt tokens | n/a | 44479 |
-| Completion tokens | n/a | 6439 |
-| Avg gateway latency (ms) | n/a | 434197 |
+| Errors | n/a | 0 |
+| Prompt tokens | n/a | 46384 |
+| Completion tokens | n/a | 7215 |
+| Avg gateway latency (ms) | n/a | 454966 |
 | Cost | n/a | $0.00 |
 
 ## Your team, stage by stage
 
 | Stage | Model | Requests | Rows | Seconds | Rows lost or garbled | Failed requests |
 |---|---|---|---|---|---|---|
-| clean | qwen2.5:3b | 12 | 56 | 6426.8 | 5 | 1 |
-| check | qwen2.5:3b | 11 | 54 | 3648.1 | 0 | 0 |
+| clean | qwen2.5:3b | 12 | 56 | 6515.7 | 0 | 0 |
+| check | qwen2.5:3b | 11 | 52 | 4161.3 | 0 | 0 |
 
 ### Where the work went
 
 | Stage | Prompt tokens | Completion tokens | Token share | Request time share | Providers (requests) |
 |---|---|---|---|---|---|
-| clean | 21969 | 3127 | 49.3% | 63.8% | ollama: 11, unknown: 1 |
-| check | 22510 | 3312 | 50.7% | 36.2% | ollama: 11 |
+| clean | 23993 | 3494 | 51.3% | 61.0% | ollama: 12 |
+| check | 22391 | 3721 | 48.7% | 39.0% | ollama: 11 |
 
-Most request time: **clean** (63.8%). Most tokens: **check** (50.7%).
+Most request time: **clean** (61.0%). Most tokens: **clean** (51.3%).
 
 These shares measure cost, not quality: to see whether a stage earns its place, remove or swap it and rerun on the same seed. Request time sums model calls, failed ones included; it is not wall-clock time. Providers come from Otari's response headers; a failed request has none and shows as unknown.
 
 ## Integrity (what the organizers check against the rerun)
 
-- Referee code sha256 `f8ffb651e804`, git `5b04833`
+- Referee code sha256 `f8ffb651e804`, git `c90c3df`
 - Model digests from Ollama: `qwen2.5:3b` 357c53fb659c
 - Otari reached Ollama at `http://172.24.20.19:11434`
 - Prompt bytes: stock 1746, yours 8521
@@ -192,11 +238,14 @@ These shares measure cost, not quality: to see whether a stage earns its place, 
 `TEAM=team.yml SEED=67890 PRESET=medium ROWS=50 make fight`. Messy file sha256 `76ba97fe5783`. Team file sha256 `00d1b212c177`, stock `13571dac3037`.
 ```
 
-<!-- HUMAN TODO: Paste your own fight-card.md here, and say which seed or seeds you ran it on.
+<!-- HUMAN TODO: The two cards above are already pasted from real runs in this environment and
+both passed `uv run fight.py check-card` with exit code 0. Read them once, and keep them if you
+agree with the numbers. If you rerun a fight before submitting, replace the card with the new one
+and paste its check-card output here.
 Numbers to copy, and where each one lives (all inside the run directory the fight printed as
 `saved run: runs/<timestamp>`; the project-root copy is only the last run):
-- The card itself: `runs/<run>/fight-card.md`, from the run with `SEED=12345 ROWS=50 PRESET=medium`.
-  Paste it whole, then paste the second-seed card (`SEED=67890`) below it.
+- The card itself: `runs/20261130T092759050899Z/fight-card.md` for seed 12345 and
+  `runs/20261130T003012303091Z/fight-card.md` for seed 67890.
 - Seed and row count: the card's "Reproduce" section, which also prints the messy file sha256.
 - Requests served locally, for your team: the "Stock vs your team" table, `Requests served locally`
   row, "yours" column. It has to read 100%. [VERIFIED: local file AGENTS.md]
@@ -223,7 +272,18 @@ Numbers to copy, and where each one lives (in `runs/<run>/fight-card.md`, the sc
   tokens and time share per stage.
 - The cost side, if you mention it: `Request seconds`, `Requests`, `Model weights loaded` and
   `Net repair per GB` rows of the same table.
-Do not write a number that is not on the card. -->
+Measured answers to "which stage made the difference", from the ablation on the same seed and the
+same messy file, so you can write this from facts:
+- The team without the `check` stage, `team-ablation.yml`, run directory
+  `runs/20261129T211908408945Z`: net repair 32.1%, 33 of 81 fixed, 7 broken, 2611.8 request
+  seconds, 12 requests, against the stock team's 28.4%, so +3.7 points, which is the size of the
+  stock team's own run to run spread on that file.
+- The team with the `check` stage, `team.yml`, run directory `runs/20261130T092759050899Z`: net
+  repair 50.6%, 48 of 81 fixed, 7 broken, 6466.4 request seconds, 24 requests, against the stock
+  team's 24.7%, so +25.9 points.
+- The check stage is worth 15 more fixed cells and no more broken cells, for 2.5 times the request
+  seconds and the same 1.93 GB of weights. [VERIFIED: local file docs/AUDIT.md]
+Do not write a number that is not on a card. -->
 
 ## 3. Feedback (the friction log)
 

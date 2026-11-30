@@ -204,6 +204,44 @@ Ollama's cloud models are available on the same CLI: `ollama signin`, or a key f
 `https://ollama.com/settings/keys`, then a model name ending in `:cloud`. Nothing of that belongs
 in `team.yml` for this submission. [VERIFIED: https://docs.ollama.com/cloud.md]
 
+### 0.5 The machine must not sleep while a fight runs
+
+A fight on this machine takes hours. If the laptop sleeps or hibernates in the middle of it, the
+gateway loses the connection and the requests come back as "HTTP 502 from Otari", which is what
+happened to the stock side of both scored runs. [VERIFIED: local environment check, 2026-11-28]
+Check the power settings before a long fight, from PowerShell:
+
+```
+powercfg /query SCHEME_CURRENT SUB_SLEEP STANDBYIDLE
+powercfg /query SCHEME_CURRENT SUB_SLEEP HIBERNATEIDLE
+powercfg /query SCHEME_CURRENT SUB_BUTTONS LIDACTION
+```
+
+All three AC indices must be `0x00000000`: never sleep, never hibernate, and the lid does nothing.
+On this laptop they were already 0 on mains, while the battery settings were 900 seconds of sleep,
+10800 seconds of hibernate and sleep-on-lid-close, which is exactly what a fight on battery hits.
+[VERIFIED: local environment check, 2026-11-29] If a setting is not 0, run this in an elevated
+PowerShell:
+
+```
+powercfg /change standby-timeout-ac 0
+powercfg /change hibernate-timeout-ac 0
+powercfg /change standby-timeout-dc 0
+powercfg /change hibernate-timeout-dc 0
+powercfg /setacvalueindex SCHEME_CURRENT SUB_BUTTONS LIDACTION 0
+powercfg /setdcvalueindex SCHEME_CURRENT SUB_BUTTONS LIDACTION 0
+powercfg /setactive SCHEME_CURRENT
+```
+
+And check which power source the machine is on, because the AC settings only apply on mains:
+
+```
+Get-CimInstance -ClassName Win32_Battery | Select-Object BatteryStatus
+```
+
+`BatteryStatus` 1 means discharging and 2 means on mains. A fight that runs for hours belongs on
+mains power, with the lid open. [VERIFIED: local environment check, 2026-11-29]
+
 ## 1. Confirm the working tree is legal before the first fight
 
 ```

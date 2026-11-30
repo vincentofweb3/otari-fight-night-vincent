@@ -6,6 +6,7 @@
 |---|---|
 | `prompts/conservative-clean.md` | Minimal-repair prompt for the `clean` map stage |
 | `prompts/conservative-check.md` | Minimal-repair prompt for the `check` verify stage |
+| `team-ablation.yml` | The E7 ablation: `team.yml` with the check stage removed, so the clean stage only, same clean prompt, same model, same batch 5. Run with `TEAM=team-ablation.yml`. `team.yml` was not touched for it |
 | `docs/SPEC.md` | Goal, pipeline, stage behavior, invariants, net repair effect, out of scope, risks |
 | `docs/RUBRIC.md` | The scoring weights and what this project targets under each |
 | `docs/RUNBOOK.md` | The exact command sequence for the human, from prerequisites to the pasted submission, with the file and row for every number |
@@ -18,10 +19,12 @@
 
 | File | Change |
 |---|---|
-| `team.yml` | Team renamed to `conservative-local`, both stages point at the new prompt files, the comment block below the name now describes this team instead of the starter |
-| `SUBMISSION.md` | Prose kept, one clearly marked `<!-- HUMAN TODO: ... -->` placeholder for every question the entrant has to answer, and every placeholder names the number to copy and the file and row it lives in. Section 1 now carries the scored fight card from `runs/20261128T052128777857Z`, with a note about the stock team's two lost requests. The five feedback and video placeholders are still unanswered, because they are the entrant's to answer |
-| `docs/AUDIT.md` | This file: the verification section now carries the commands and their real output from this session, including the Docker probe |
-| `docs/EXPERIMENTS.md` | The numbered experiment log, with the measured result in every row that has run, plus the prompt changes that were considered and not applied, each with the hypothesis and the command that would measure it |
+| `team.yml` | Team renamed to `conservative-local`, both stages point at the new prompt files, the comment block below the name now describes this team instead of the starter. Unchanged during the finalization round: the E7 ablation was run as `team-ablation.yml`, so the team sha256 on the two submitted cards, `00d1b212c177`, is still the sha256 of the files in this repo |
+| `SUBMISSION.md` | Prose kept, one clearly marked `<!-- HUMAN TODO: ... -->` placeholder for every question the entrant has to answer, and every placeholder names the number to copy and the file and row it lives in. Section 1 now carries the two cards that passed the organizer's gate, `runs/20261130T092759050899Z` for seed 12345 and `runs/20261130T003012303091Z` for seed 67890, leads with the apples-to-apples comparison and the absolute per-column repair percentages, and says plainly that the two earlier cards fail `check-card` and are not the ones being submitted. The five feedback and video placeholders are still unanswered, because they are the entrant's to answer |
+| `docs/AUDIT.md` | This file: the verification section now carries the commands and their real output from this session, including the Docker probe, the power preflight, the three finalization fights and the `check-card` exit code for each card |
+| `docs/EXPERIMENTS.md` | The numbered experiment log, with the measured result in every row that has run, plus the prompt changes that were considered and not applied, each with the hypothesis and the command that would measure it, and the R rows for the three finalization fights |
+| `docs/FACTS.md` | Every external factual claim, tagged verified, assumption or unknown, with the power preflight, the E7 comparison and the two submitted cards added |
+| `docs/RUNBOOK.md` | Section 0.5 added: the power settings a long fight needs, the `powercfg` commands, the battery check and the exact commands for an elevated PowerShell |
 
 ## Files left untouched on purpose
 
@@ -62,15 +65,16 @@ its own in a batched run. [VERIFIED: local file fightnight/pipeline.py]
 | `prompts/conservative-check.md` | Yes | Created. Same checks as above, same note rule rewrite |
 | `prompts/clean.md` | Yes, but not needed | Untouched, kept as the baseline reference |
 | `prompts/check.md` | Yes, but not needed | Untouched, kept as the baseline reference |
+| `team-ablation.yml` | Yes, a new top-level file | Created for experiment E7. One stage, the same clean prompt, the same model, the same batch 5. It loaded in the referee's own loader with sha256 `7889388ad4ce`, and the referee's prompt leak scan found nothing in it on seeds 12345 and 67890 or on a sweep of seeds 1 to 500 |
 | `docs/SPEC.md` | New `.md` outside `data/` | Created |
 | `docs/RUBRIC.md` | New `.md` outside `data/` | Created |
-| `docs/RUNBOOK.md` | New `.md` outside `data/` | Created. The human-facing command sequence, with the RAM and digest requirements, the file and row for every number, and the paste map for the six submission placeholders. No number from a fight appears in it |
+| `docs/RUNBOOK.md` | New `.md` outside `data/` | Created. The human-facing command sequence, with the RAM and digest requirements, the file and row for every number, and the paste map for the six submission placeholders. Section 0.5 on the power settings was added in the finalization round. No number from a fight appears in it |
 | `docs/EXPERIMENTS.md` | New `.md` outside `data/` | Created |
 | `docs/DEMO.md` | New `.md` outside `data/` | Created |
 | `docs/AUDIT.md` | New `.md` outside `data/` | Created |
 | `docs/FACTS.md` | New `.md` outside `data/` | Created |
-| `SUBMISSION.md` | Yes | Modified. The stock sha256 `13571dac3037` is unchanged, "Requests served locally" and 100% are unchanged, every other stock technical value is unchanged. Only the answer slots got placeholders, and each placeholder now names the number to copy and the file and row it lives in |
-| `.env` | Yes | Not touched. `ROWS`, `SEED` and `PRESET` are left at their defaults for the human to set |
+| `SUBMISSION.md` | Yes | Modified. Section 1 now carries the two cards that passed `check-card` with exit code 0, `runs/20261130T092759050899Z` and `runs/20261130T003012303091Z`, with the apples-to-apples table, the absolute per-column repair percentages and the note that the two older cards fail the gate. The stock sha256 `13571dac3037` is unchanged, "Requests served locally" and 100% are unchanged, every other stock technical value is unchanged. Only the answer slots got placeholders, and each placeholder now names the number to copy and the file and row it lives in |
+| `.env` | Yes | Machine configuration only. `TIMEOUT_SECONDS` is 3600 and `PRESET` is `medium`; `OLLAMA_URL_FROM_DOCKER` is repointed at this WSL address after every restart. No key was printed, read out or copied anywhere |
 | `fightnight/` | No | Untouched, including the referee, the grader and the card builder |
 | `teams/stock.yml`, `teams/stock/` | No | Untouched |
 | `data/` | No | Untouched and not read. No golden row and no dataset id went into any prompt |
@@ -78,7 +82,7 @@ its own in a batched run. [VERIFIED: local file fightnight/pipeline.py]
 | `docker-compose.yml` | No | Untouched |
 | `tests/` | No | Untouched |
 | `fight.py` | No | Untouched |
-| Git history | No commits, no adds, no history changes | Read-only git commands only: `git status --short`, `git diff --stat`, `git log --oneline`, `git branch -vv`, `git remote -v`. HEAD is still `5b04833`, the commit on `origin/main` |
+| Git history | No commits, no adds, no history changes by this agent | Read-only git commands only: `git status --short`, `git diff --stat`, `git log --oneline`, `git branch -vv`, `git remote -v`. HEAD is `1cf07e3`, the commit that holds this team and its documentation, and it is on `origin/main` |
 
 ## Verification run in this environment: commands and real output
 
@@ -632,34 +636,271 @@ prompt cache bookkeeping on this box is slow. The launcher now probes the model 
 cap before every fight and restarts the Ollama service when the probe fails. [VERIFIED: local
 environment check, 2026-11-28]
 
+## The organizer gate: `check-card` on every card
+
+`uv run fight.py check-card` is the gate the organizers apply to a submitted card. It verifies the
+referee commit is on this repo's main, that the referee code and the stock team hashes match that
+commit, that every request was served locally, that the dataset is the scored configuration, that
+no prompt carries the answer key, and that the stock team did not lose requests. [VERIFIED: local
+file fightnight/integrity.py]
+
+Both scored cards from the first pass fail it, for one reason:
+
+```
+$ uv run fight.py check-card runs/20261128T052128777857Z/fight-card.json
+fight-card.json: FAIL
+  - stock team had 2 failed request(s); its score may be depressed
+exit=2
+```
+
+The seed 67890 card fails the same way with 8 failed stock requests. The finding is not about the
+prompts: every failure in both fights was an HTTP 502 from the Otari gateway, never a referee
+timeout, and the first failing request's error line is in the run's own log. [VERIFIED: local file
+runs/20261128T155020358454Z/fight-log.jsonl]
+
+The cause is the machine, not the team file, and the brief's preflight found it. This is a Windows
+laptop whose sleep timers were not all off, and the gateway loses the provider connection when the
+host sleeps. The preflight below was run before the finalization fights, and the two settings that
+were not right were fixed before the first of them ran.
+
+### The power preflight, with its real output
+
+```
+$ powershell.exe -NoProfile -Command "powercfg /query SCHEME_CURRENT SUB_SLEEP STANDBYIDLE"
+    Current AC Power Setting Index: 0x00000000
+    Current DC Power Setting Index: 0x00000384
+
+$ powershell.exe -NoProfile -Command "powercfg /query SCHEME_CURRENT SUB_SLEEP HIBERNATEIDLE"
+    Current AC Power Setting Index: 0x00000000
+    Current DC Power Setting Index: 0x00002a30
+
+$ powershell.exe -NoProfile -Command "powercfg /query SCHEME_CURRENT SUB_BUTTONS LIDACTION"
+    Current AC Power Setting Index: 0x00000000
+    Current DC Power Setting Index: 0x00000001
+
+$ powershell.exe -NoProfile -Command "Get-CimInstance -ClassName Win32_Battery | Select-Object BatteryStatus"
+BatteryStatus            : 1
+EstimatedChargeRemaining : 95
+```
+
+Reading it: all three AC indices are 0, so on mains the laptop cannot sleep, cannot hibernate and
+does nothing when the lid closes. The battery indices were not 0: 900 seconds of sleep, 10800
+seconds of hibernate, and sleep when the lid closes, which is exactly what a fight on battery hits.
+`BatteryStatus` 1 is discharging, so the machine was on battery when the preflight ran. The DC
+indices were set to 0, without elevation, and the charger was plugged in; the check after the fight
+started reported `BatteryStatus: 2`, which is mains. [VERIFIED: local environment check,
+2026-11-29]
+
+```
+$ powershell.exe -NoProfile -Command "powercfg /change standby-timeout-dc 0"
+$ powershell.exe -NoProfile -Command "powercfg /change hibernate-timeout-dc 0"
+$ powershell.exe -NoProfile -Command "powercfg /setdcvalueindex SCHEME_CURRENT SUB_BUTTONS LIDACTION 0"
+$ powershell.exe -NoProfile -Command "powercfg /setactive SCHEME_CURRENT"
+$ powershell.exe -NoProfile -Command "powercfg /qh SCHEME_CURRENT SUB_SLEEP STANDBYIDLE"
+    Current AC Power Setting Index: 0x00000000
+    Current DC Power Setting Index: 0x00000000
+```
+
+`.env` keeps `TIMEOUT_SECONDS=3600`, `.wslconfig` keeps `memory=9GB`, and Ollama's service
+environment is unchanged, because the organizers' rerun uses Ollama's defaults and the submitted
+numbers have to be reproducible there. [VERIFIED: local environment check, 2026-11-29]
+
+### Fight B, the ablation, and the first card that passes the gate
+
+`team-ablation.yml` is `team.yml` with the check stage removed: the clean stage only, the same
+clean prompt, the same model, the same batch size. It is an experiment file; `team.yml` was not
+touched for this run. [VERIFIED: local file team-ablation.yml]
+
+The run: `TEAM=team-ablation.yml SEED=12345 ROWS=50 PRESET=medium`, run directory
+`runs/20261129T211908408945Z`.
+
+```
+$ uv run fight.py check-card
+fight-card.json: PASS. Referee commit is on main, hashes match, local, scored config, no answer-key flags. Now rerun it.
+exit=0
+```
+
+The card's own numbers, against the two-stage team on the same seed and the same messy file:
+
+| | stock | one stage, `team-ablation.yml` | two stages, `team.yml` |
+|---|---|---|---|
+| Net repair | 28.4% | 32.1% | 56.8% |
+| Problems fixed | 44 / 81 | 33 / 81 | 50 / 81 |
+| Clean cells broken | 21 | 7 | 4 |
+| Duplicates kept | 0 | 5 | 4 |
+| Junk rows kept | 3 | 1 | 0 |
+| Rows lost or garbled | 8 | 1 | 1 |
+| Failed requests | 0 | 0 | 0 |
+| Request seconds | 5833.7 | 2611.8 | 13924.4 |
+| Requests | 12 | 12 | 24 |
+| Net repair per GB | 14.7 | 16.6 | 29.4 |
+| Requests served locally | 100% | 100% | 100% |
+| Repair rate per column, date / vendor / amount / category / note | 70.0 / 35.3 / 92.3 / 39.3 / 33.3 | 50.0 / 17.6 / 46.2 / 39.3 / 100.0 | 75.0 / 47.1 / 76.9 / 50.0 / 100.0 |
+
+The two-stage column is from `runs/20261128T052128777857Z`, whose stock side lost two requests and
+whose card therefore fails the gate; the two-stage team's own numbers are its own. The ablation
+fight's stock side had no failed requests, so +3.7 points is the honest delta for the one-stage
+team on this seed, and the check stage is worth 17 more fixed cells and 3 fewer broken cells, which
+is 24.7 points of net repair, for 5.3 times the request seconds and the same 1.93 GB of weights.
+The two-stage team stays. [VERIFIED: local file fight-card.md]
+
+The card's referee line reads `git c90c3df` on this card against `git 5b04833` on the two earlier
+cards, and the referee code sha256 is `f8ffb651e804` on all three, so the referee source itself did
+not change; the field is the last commit that touched `fightnight/`, and the history around it did.
+The gate checks that commit against `main` and the hashes against it, and it passed. [VERIFIED:
+local file fightnight/integrity.py]
+
+## The finalization round
+
+The fights of this round, their run directories and their cards are in the R rows of
+`docs/EXPERIMENTS.md`. [VERIFIED: local file docs/EXPERIMENTS.md]
+
+### Fight C, the second seed for the winning configuration, and the second card through the gate
+
+`TEAM=team.yml SEED=67890 ROWS=50 PRESET=medium`, run directory `runs/20261130T003012303091Z`,
+started 2026-11-30 01:30 local and finished at 10:15 local. The machine was on mains power for all
+of it, and no request failed on either side. [VERIFIED: local environment check, 2026-11-30]
+
+```
+$ uv run fight.py check-card
+fight-card.json: PASS. Referee commit is on main, hashes match, local, scored config, no answer-key flags. Now rerun it.
+exit=0
+```
+
+```
+conservative-local beat the stock team by +14.5 points: net repair 63.8% vs 49.3% on 50 rows
+(56 messy, 69 problems), preset medium.
+
+                        stock     yours
+Net repair              49.3%     63.8%   (+14.5)
+Problems fixed          36 / 69   44 / 69
+Clean cells broken      2         0
+Cells exactly right     86.0%     88.0%
+Duplicates kept         0         1
+Real rows dropped       0         0
+Junk rows kept          0         0
+Rows lost or garbled    2         0
+Failed requests         0         0
+Request seconds         7329.0    10677.0
+Requests                12        23
+Model weights loaded    1.93 GB   1.93 GB
+Net repair per GB       25.5      33.1
+Requests served locally 100%      100%
+```
+
+This is the same seed and the same messy file as the earlier run `runs/20261128T155020358454Z`,
+where the stock side lost 8 requests and the card said +47.8 points. With the stock side healthy,
+the delta on this seed is +14.5 points. The team's own score moved from 59.4% to 63.8% between the
+two runs of the same file, so the run to run spread of this team on one file is a few points, and
+the +14.5 points is the number that survives a healthy baseline. [VERIFIED: local file
+fight-card.md]
+
+The first request of the team's `clean` stage took 2189.0 seconds, the slowest of the fight, and
+the rest of the run sat between 64 and 387 seconds per request. The gateway's provider timeout did
+not fire, and the referee's own 3600 second limit was not reached either. [VERIFIED: local file
+runs/20261130T003012303091Z/fight-log.jsonl]
+
+### Fight D, the two-stage team on seed 12345
+
+`TEAM=team.yml SEED=12345 ROWS=50 PRESET=medium`, run directory `runs/20261130T092759050899Z`,
+started 2026-11-30 10:27 local and finished at 13:48 local. This fight exists because the E7
+comparison needs a stock run without failed requests on both sides: the ablation's stock side is
+clean, and the earlier two-stage run on this seed is not. [VERIFIED: local environment check,
+2026-11-30]
+
+```
+$ uv run fight.py check-card
+fight-card.json: PASS. Referee commit is on main, hashes match, local, scored config, no answer-key flags. Now rerun it.
+exit=0
+```
+
+```
+conservative-local beat the stock team by +25.9 points: net repair 50.6% vs 24.7% on 50 rows
+(58 messy, 81 problems), preset medium.
+
+                        stock     yours
+Net repair              24.7%     50.6%   (+25.9)
+Problems fixed          44 / 81   48 / 81
+Clean cells broken      24        7
+Cells exactly right     77.0%     81.2%
+Duplicates kept         0         3
+Real rows dropped       0         0
+Junk rows kept          3         1
+Rows lost or garbled    16        1
+Failed requests         0         0
+Request seconds         4383.1    6466.4
+Requests                12        24
+Model weights loaded    1.93 GB   1.93 GB
+Net repair per GB       12.8      26.2
+Requests served locally 100%      100%
+```
+
+This card and the seed 67890 card are the two in `SUBMISSION.md` section 1. [VERIFIED: local file
+SUBMISSION.md]
+
+### The E7 comparison, one stage against two stages, seed 12345
+
+Both sides of this table are measured on the same messy file, sha256 `4dfac1d1a095`, on the same
+machine, with a stock side that lost no request in either fight. [VERIFIED: local file
+fight-card.md]
+
+| | one stage (`team-ablation.yml`) | two stages (`team.yml`) |
+|---|---|---|
+| Net repair | 32.1% | 50.6% |
+| Dirty cells fixed | 33 / 81 | 48 / 81 |
+| Clean cells broken | 7 | 7 |
+| Cells exactly right (reference) | 72.9% | 81.2% |
+| Delta against the stock team | +3.7 | +25.9 |
+| Stock team on the same file | 28.4%, 0 failed requests | 24.7%, 0 failed requests |
+| Request seconds | 2611.8 | 6466.4 |
+| Requests | 12 | 24 |
+| Prompt tokens | 24037 | 48387 |
+| Completion tokens | 3489 | 6842 |
+| Model weights loaded | 1.93 GB | 1.93 GB |
+| Net repair per GB | 16.6 | 26.2 |
+| Repair rate per column, date / vendor / amount / category / note | 50.0 / 17.6 / 46.2 / 39.3 / 100.0 | 75.0 / 41.2 / 69.2 / 50.0 / 100.0 |
+
+The check stage buys 15 more fixed cells and no more broken cells, which is +18.5 points of net
+repair, for 2.5 times the request seconds and 2.0 times the prompt tokens at the same 1.93 GB of
+weights. The stock team's own run to run spread on that file is 3.7 points, so the one-stage
+delta of +3.7 points is inside the noise and the two-stage delta of +25.9 points is not. The
+two-stage team stays in `team.yml`. [VERIFIED: local file fight-card.md]
+
+### The two cards that are being submitted, and the two that are not
+
+| Card | Seed | Team | Net repair | Stock | Delta | Failed requests | check-card |
+|---|---|---|---|---|---|---|---|
+| `runs/20261130T092759050899Z` | 12345 | `team.yml`, two stages | 50.6% | 24.7% | +25.9 | 0 and 0 | exit 0, PASS |
+| `runs/20261130T003012303091Z` | 67890 | `team.yml`, two stages | 63.8% | 49.3% | +14.5 | 0 and 0 | exit 0, PASS |
+| `runs/20261128T052128777857Z` | 12345 | `team.yml`, two stages | 56.8% | 23.5% | +33.3 | 0 and 2 | exit 2, FAIL |
+| `runs/20261128T155020358454Z` | 67890 | `team.yml`, two stages | 59.4% | 11.6% | +47.8 | 1 and 8 | exit 2, FAIL |
+
+The two older cards stay in `runs/` as the record of the machine fault. Their deltas are not
+submitted, because the gate rejects them and because their stock sides did not finish. [VERIFIED:
+local file fight-card.md]
+
 ## What was not verified, and why
 
 A fight has finished, so the earlier blocker is gone. What is still missing is listed here.
 
 Unverified, because the run was not done:
 
-- The noise band. The stock against stock spread on this machine is still unmeasured, and the stock
-  side of both scored cards was hit by the machine's gateway timeouts, so those two stock numbers
-  cannot be used as a baseline. Experiment E6 measures it, and it wants a quiet machine.
 - The amount rule change in E13, and the prompt trims P1, P2 and P3. None of them has been applied
   or measured.
-- The noise band. The stock against stock spread on this machine is unknown, so the +13.9 point
-  difference above is one run on one seed, not yet a result that is known to be bigger than the
-  noise. Experiment E6 covers it.
-- The value of each stage. The card shows what the `check` stage cost, 4 requests and 2045.1
-  seconds, and not what it earned. Experiment E7 covers it.
-- The duplicate-drop behaviour. This seed produced no duplicated id, so `dup kept 0` for both teams
-  proves nothing about the clause. Experiment E8 covers it.
-- Every prompt candidate. P1 to P4 in `docs/EXPERIMENTS.md` are unrun. P4 is the one the card
-  points at: the note column scored 0.0% repair for this team against 100.0% for the stock team.
+- The one-stage team on the second seed. E7 was measured on seed 12345 only, where both the
+  one-stage and the two-stage runs have a stock side without failed requests. A one-stage run on
+  seed 67890 would put the E7 comparison on two seeds.
 - The organizers' rerun on a 16 GB machine, and on their own unpublished seed.
+- A dedicated stock against stock run, `TEAM=teams/stock.yml`, which E6 asks for. The band comes
+  from the stock side of three real fights instead: 28.4% and 24.7% on the seed 12345 file with no
+  failed request, a 3.7 point spread. Two samples are a band, not a distribution.
 
 Unverified, because it cannot be checked from here:
 
 - Whether the model will behave the same way on hardware with a GPU. The whole run above was CPU
   bound on an Intel Core i7-5500U with no GPU at all.
 - Whether the prompts hold on a different messy file. The corpus is generated from a seed, and only
-  one file was fought.
+  two files were fought at the scored size.
 
 Verified, in this environment:
 
@@ -667,6 +908,7 @@ Verified, in this environment:
 - The team file loads in the referee's own loader: name `conservative-local`, two stages, `clean`
   as a map and `check` as a verify, both on `qwen2.5:3b` with batch 5, both prompt files resolved
   outside `data/`, and the stock file at the official sha256 `13571dac3037`.
+- The ablation file loads in the same loader with one stage and sha256 `7889388ad4ce`.
 - The referee's prompt leak scan returns no findings for the two new prompt files on the two
   planned seeds and on a sweep of 500 further seeds, and a positive control shows the scan fires
   when a prompt really does carry a dataset id and a golden-row line.
@@ -677,33 +919,36 @@ Verified, in this environment:
   own `digests()`, and the card records the same digest.
 - Docker 28.0.1 and Compose v2.33.1 run inside WSL, the Otari container reaches the Ollama
   instance in this distro, and the card records that every request was served locally.
+- Three cards pass the organizer's own `check-card` with exit code 0, and the two that fail it
+  fail only on the stock team's lost requests.
 - The test suite covers the referee, the grader, the pipeline and the team loader, but not the
   model behaviour.
 
 ## Remaining risks
 
-1. Two seeds, but the stock side of both scored cards was hit by the machine. The +33.3 and +47.8
-   point differences on the scored cards are mostly the stock team's lost requests. What survives
-   is this team's own score, 56.8% and 59.4% across the two seeds, and the +13.9 and +13.8 points
-   from the two 20 row fights where both teams kept all their requests. E6, the stock against stock
-   band, still has to happen before the baseline is a number rather than an anecdote.
+1. Two seeds, two clean cards, and a stock band of 3.7 points. The submitted deltas are +25.9
+   points on seed 12345 and +14.5 on seed 67890, both measured with no failed request on either
+   side, and both several times the stock's own run to run spread. The earlier +33.3 and +47.8
+   point cards are not submitted, because their stock sides did not finish.
 2. The prompts are longer than the stock ones, because they carry the rule text, the vendor list
-   and the synonym list. That costs prompt tokens and seconds, and seconds are scored.
-3. A conservative prompt can under-fix, and it already does on one column: the note column scored
-   0.0% repair for this team against 100.0% for the stock team, so dirty cells are being left alone.
-   That is the measured case for experiment E10 and candidate P4.
+   and the synonym list. That costs prompt tokens and seconds, and seconds are scored: the two
+   submitted cards show 48387 and 46384 prompt tokens against the stock team's 17570 and 17575.
+3. A conservative prompt can under-fix. The note column was the measured case and P4 fixed it, but
+   on the seed 67890 card the note column sits at 60.0% for both teams, and the vendor column at
+   23.1% against the stock team's 0.0%, so there is still room on both columns.
 4. The model may still normalize a valid cell that it believes has a better form. The verbatim rule
-   is the defence, and the measured run says it mostly works: 1 clean cell broken against the stock
-   team's 2, and 0 rows lost or garbled against the stock team's 3.
+   is the defence, and the measured runs say it mostly works: 7 and 0 clean cells broken against
+   the stock team's 24 and 2, with 0 real rows dropped and 0 failed requests on both submitted
+   cards.
 5. The scoring seed is unpublished and the organizers rerun on a 16 GB machine. A delta that holds
-   on one seed may not hold on another, so E5 exists.
+   on one seed may not hold on another, so E5 exists and both seeds are submitted.
 6. The stock team has a run to run spread, so a small delta means nothing on its own. E6 measures
-   that spread.
+   that spread, and the one-stage team's +3.7 point delta on seed 12345 is inside it.
 7. `docs/RUNBOOK.md` has still not been executed end to end by a human, because it was written for
    a machine that had neither Docker nor Ollama. Its commands come from the Makefile, the referee
    and `.env.example`, and the environment steps in section 0.2 were really executed, but the first
    human who runs it may hit a step that needs a word of explanation. The first thing to do is the
    step 2 smoke fight on 20 rows, not the scored run.
-8. The prompts were not changed in this pass. The measured run gives a reason to change the note
-   rule, but a change still wants its own fight to measure it, so the candidate changes stay as
-   hypotheses in `docs/EXPERIMENTS.md` instead of being applied.
+8. The prompts were not changed in the finalization round. The E7 ablation said the check stage
+   earns its place, and the remaining prompt candidates stay as hypotheses in
+   `docs/EXPERIMENTS.md` instead of being applied without a fight to measure them.

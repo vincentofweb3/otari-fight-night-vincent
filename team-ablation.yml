@@ -1,0 +1,15 @@
+# Experiment E7: the ablation that decides the final configuration.
+#
+# This file is team.yml with the check stage removed: the clean stage only, the same clean
+# prompt, the same model, the same batch size. Nothing else changes, so the card it produces
+# can be compared with team.yml on the same seed and the same file.
+#
+# Run it with TEAM=team-ablation.yml. It is an experiment file: team.yml stays the submission.
+
+name: conservative-local-clean-only
+stages:
+  - name: clean
+    type: map
+    model: qwen2.5:3b
+    batch: 5
+    prompt: prompts/conservative-clean.md

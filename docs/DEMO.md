@@ -84,11 +84,11 @@ ROWS=20 make fight
 
 Narration: "Here is the fight. The stock team runs first, then mine, on the same generated file.
 Two lines matter: the net repair for each team, and the clean cells each one broke. Watch the
-second number. On the two seeds I ran, my team scored 56.8% and 59.4% and broke four and three
-clean cells. The stock team's numbers on these cards are lower, but on this slow machine it also
-lost requests to the gateway, which is in the feedback section. The stage table further down the
-card shows how the time split between the two stages, and the `clean` and `check` rows show whether
-the verify stage did anything at all."
+second number. On the two seeds I submitted, my team scored 50.6% and 63.8% and broke seven and
+zero clean cells, against the stock team's 24.7% and 49.3% with 24 and two broken. Neither side
+lost a request on those two cards, so the delta is the prompts and not a machine that fell over.
+The stage table further down the card shows how the time split between the two stages, and the
+`clean` and `check` rows show whether the verify stage did anything at all."
 
 ## 2:15 to 2:45, the card
 
@@ -109,7 +109,7 @@ net repair, broken cells, time, requests and tokens."
 
 ## 2:45 to 3:00, what changed and what is next
 
-On screen: `team.yml` and the two prompt files, then back to the card.
+On screen: `team-ablation.yml` next to `team.yml`, then back to the card.
 
 Commands:
 
@@ -120,8 +120,10 @@ SEED=12345 ROWS=50 make fight
 Narration: "To recap: same models, same batch size, new prompts that ask for the smallest possible
 edit, and one rule rewritten after the first card showed a column that was never being repaired.
 The scored runs are 50 rows on two seeds, because the organizers rerun on a seed nobody has seen.
-The experiments log in `docs` has the ablations queued: the verify stage without the verify stage,
-the amount rule made mechanical, and the prompt trims. Thanks."
+And I did not assume the second stage earns its place: this file is the team without the verify
+stage, and on the same seed and the same file it scored 32.1% against the stock team's 28.4%, so
+one stage is worth about three points while two stages are worth twenty-six. The experiments log
+in `docs` has the rest: the amount rule made mechanical and the prompt trims. Thanks."
 
 ## Checklist before you submit the video
 
