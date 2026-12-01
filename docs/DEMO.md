@@ -1,134 +1,191 @@
-# DEMO: 3-minute script
+# DEMO: the three-minute recording script
 
-The official submission requires a demo video: a link to a screen recording of up to 3 minutes,
-with your voice, showing `make fight` running, the fight card, and what you changed in `team.yml`
-and why. The DoraHacks event page also says the video cannot use AI, so this is a screen recording
-of your own terminal and editor with your own voice. Record it on the same machine as the run, so
-the card on screen is the card you are talking about.
+One screen recording, at most three minutes, your own voice, no AI-generated video. Every shot
+below has the exact command to run on screen, what to say, and where each number comes from. The
+numbers are already on the cards in `evidence/`, so nothing has to be re-run to record this, and
+the fight does not have to be running while you record.
 
-Setup before you press record: one terminal at the project root, one editor window with
-`team.yml` and the two prompt files open, screen recording at 1920x1080, microphone on. Keep the
-fight visible, do not cut to a finished card.
+`make` is not installed on this laptop, so every command here is `uv run fight.py` or a plain
+shell command. [VERIFIED: local environment check, 2026-11-30]
 
-Total length 3:00. The timings below are the cut points.
+Total length 3:00. The cut points are below. Record the shots in order; if you are short on time,
+drop shot 2 (the team file) and shot 8 (the close), never shot 3, 4 or 5, which carry the result.
 
-## 0:00 to 0:20, what this is
+| Shot | Time | What is on screen | Where the numbers come from |
+|---|---|---|---|
+| 1 | 0:00-0:15 | the repo root, `ls` | - |
+| 2 | 0:15-0:40 | `team.yml` and the two prompt files | `team.yml`, `prompts/conservative-clean.md` |
+| 3 | 0:40-1:05 | the headline of the seed 12345 card | `evidence/fight-card-seed-12345-2stage.md` |
+| 4 | 1:05-1:30 | the two per-column repair tables | the same two cards, "Repair rate per column" lines |
+| 5 | 1:30-1:55 | the E7 ablation card and the two-stage card side by side | `evidence/fight-card-seed-12345-1stage-ablation.md` and `evidence/fight-card-seed-12345-2stage.md` |
+| 6 | 1:55-2:10 | `uv run fight.py check-card` printing PASS | `evidence/*.json` |
+| 7 | 2:10-2:40 | the friction log: the 502 lines and the power fix | `docs/AUDIT.md`, and the local `runs/` logs |
+| 8 | 2:40-3:00 | the second seed card, the third seed card and the close | `evidence/fight-card-seed-67890-2stage.md`, `evidence/fight-card-seed-31337-2stage-insurance.md` |
 
-On screen: the terminal at the project root, `README.md` scrolled to the challenge paragraph.
+---
 
-Commands, typed live:
+## Shot 1, 0:00 to 0:15: what this is
 
-```
-make fight
-```
-
-Narration: "This is Mozilla's Otari Fight Night. The referee generates one deliberately awful
-CSV, runs the fixed stock team on it, then runs my team on the same file on the same machine, and
-grades both. The score is net repair: dirty cells fixed minus clean cells broken, over the dirty
-cells. So the cheapest way to win is not to rewrite the file. It is to not break the cells that
-were already right. My team is called conservative-local, and that is the entire idea."
-
-## 0:20 to 0:50, the team file
-
-On screen: `team.yml`, then the diff against the starter.
-
-Commands:
+On screen:
 
 ```
-git diff -- team.yml
+ls
 ```
+
+Narration: "This is the Otari Fight Night entry. Two teams of local models, one deliberately
+messed-up CSV, one gateway. The stock team is the baseline everybody is measured against, and this
+is mine: same model, same architecture, different prompts. I am going to show you the card, the
+per-column numbers, the ablation that proves the second stage earns its place, and the one thing
+that broke two of my cards before I found it."
+
+## Shot 2, 0:15 to 0:40: the team file and the prompt idea
+
+On screen:
+
+```
+cat team.yml
+```
+
+Then, briefly, the first eight lines of `prompts/conservative-clean.md`.
 
 Narration: "The architecture is the starter's, unchanged: one local model, a map stage named
-`clean`, a verify stage named `check`, batches of 5. I did not add a second model and I did not
-add a vote, because a vote triples the clock and the rubric counts seconds. The only change in
-this file is the name and the two prompt paths. The stock prompts are still in the repo, untouched,
-so the baseline stays readable."
+`clean`, a verify stage named `check`, batches of 5. I did not add a second model and I did not add
+a vote, because a vote triples the clock and the rubric counts seconds. The change is the prompt.
+The stock prompt says clean the rows. Mine says repair them minimally: copy every cell that is
+already valid verbatim, rewrite only what is clearly malformed, and if you are not sure, leave it
+alone, because a broken clean cell cancels a dirty cell you fixed, one for one."
 
-Point at the two stages while you say it: `qwen2.5:3b`, batch 5, both stages.
+Point at `model: qwen2.5:3b`, `batch: 5` and the two stage names while you say it.
 
-## 0:50 to 1:25, the prompt idea
+## Shot 3, 0:40 to 1:05: the headline card
 
-On screen: `prompts/conservative-clean.md` open, then `prompts/clean.md` side by side.
-
-Commands:
-
-```
-git status --short
-```
-
-Narration: "Here is the actual change. The old prompt says clean the rows. The new prompt says
-repair them, minimally. Four rules do the work. One: copy every cell that is already valid
-verbatim, character for character. Two: rewrite a cell only when it is clearly malformed. Three:
-if you are not sure, leave it alone, because leaving a questionable cell unchanged is better than
-guessing. Four: never change an id, never invent a row, never reorder. The rules are spelled out
-for each column: the date formats and the fixed year, amounts as plain numbers with two decimals,
-the eight categories with their synonyms, the vendor to category list, note trimming, and the
-amount and category swap. The verify stage uses the same contract, with one addition: flag a
-cell you cannot fix with confidence instead of guessing at it."
-
-The one rule that was rewritten after measuring: the note rule. The first card showed the note
-column at zero percent repair for my team while the stock team had it at a hundred percent, because
-the rule read like permission to leave a note alone. It now names the two dirty shapes and shows one
-worked example, and the note column came back at a hundred percent. [VERIFIED: local file
-fight-card.md]
-
-## 1:25 to 2:15, the fight
-
-On screen: the terminal, the fight running. Let the output scroll. Point at the two stage lines.
-
-Commands:
+On screen:
 
 ```
-ROWS=20 make fight
+head -3 evidence/fight-card-seed-12345-2stage.md
 ```
 
-Narration: "Here is the fight. The stock team runs first, then mine, on the same generated file.
-Two lines matter: the net repair for each team, and the clean cells each one broke. Watch the
-second number. On the two seeds I submitted, my team scored 50.6% and 63.8% and broke seven and
-zero clean cells, against the stock team's 24.7% and 49.3% with 24 and two broken. Neither side
-lost a request on those two cards, so the delta is the prompts and not a machine that fell over.
-The stage table further down the card shows how the time split between the two stages, and the
-`clean` and `check` rows show whether the verify stage did anything at all."
+Then scroll to the "Stock vs your team" table so the `Net repair`, `Problems fixed`,
+`Clean cells broken`, `Failed requests` and `Requests served locally` rows are visible.
 
-## 2:15 to 2:45, the card
+Narration: "This is the card for the scored configuration, 50 rows, preset medium, seed 12345. My
+team: 50.6% net repair, 48 of 81 dirty cells fixed, 7 clean cells broken, 24 requests, zero failed
+requests. The stock team on the same file, in the same fight: 24.7%, 24 clean cells broken. That is
++25.9 points. And the row that matters most for eligibility is at the bottom of that table:
+requests served locally, 100%."
 
-On screen: `fight-card.md`, scrolled to the stock versus yours table.
+## Shot 4, 1:05 to 1:30: the two per-column tables
 
-Commands:
-
-```
-uv run fight.py compare runs/<before> runs/<after>
-```
-
-Narration: "This is the card. Net repair for stock against net repair for mine, with the delta in
-bold. Then problems fixed, clean cells broken, seconds, requests, model weights loaded, net repair
-per GB. Then requests served locally, 100 percent: every request went to the local Ollama behind
-Otari. The integrity section shows the official stock sha256, 13571dac3037, and a clean
-answer-key check. And here is the compare command, which puts two runs side by side: change in
-net repair, broken cells, time, requests and tokens."
-
-## 2:45 to 3:00, what changed and what is next
-
-On screen: `team-ablation.yml` next to `team.yml`, then back to the card.
-
-Commands:
+On screen:
 
 ```
-SEED=12345 ROWS=50 make fight
+grep "Repair rate per column" evidence/fight-card-seed-12345-2stage.md evidence/fight-card-seed-67890-2stage.md
 ```
 
-Narration: "To recap: same models, same batch size, new prompts that ask for the smallest possible
-edit, and one rule rewritten after the first card showed a column that was never being repaired.
-The scored runs are 50 rows on two seeds, because the organizers rerun on a seed nobody has seen.
-And I did not assume the second stage earns its place: this file is the team without the verify
-stage, and on the same seed and the same file it scored 32.1% against the stock team's 28.4%, so
-one stage is worth about three points while two stages are worth twenty-six. The experiments log
-in `docs` has the rest: the amount rule made mechanical and the prompt trims. Thanks."
+Narration: "Repair rate per column, so you can see where the work is. Seed 12345, stock against
+mine: date 80.0% against 75.0%, vendor 29.4% against 41.2%, amount 53.8% against 69.2%, category
+46.4% against 50.0%, note 100.0% against 100.0%. Seed 67890: date 88.2% against 88.2%, vendor 0.0%
+against 23.1%, amount 90.0% against 100.0%, category 31.6% against 52.6%, note 60.0% against 60.0%.
+The pattern is the same on both seeds: the conservative prompts win on vendor and category, the
+stock prompts win on date, and the note column needed one rule rewritten."
 
-## Checklist before you submit the video
+## Shot 5, 1:30 to 1:55: the ablation, what the check stage bought
+
+On screen, two windows or two commands:
+
+```
+head -3 evidence/fight-card-seed-12345-1stage-ablation.md
+head -3 evidence/fight-card-seed-12345-2stage.md
+```
+
+Narration: "I did not assume the second stage earns its place, so I removed it and ran the same
+seed and the same file again. `team-ablation.yml` is the team without the `check` stage. One
+stage: 32.1% net repair, 33 of 81 fixed, 7 broken, 12 requests, 2611.8 seconds, and the stock
+team on that fight was 28.4%, so +3.7 points, which is the size of the stock team's own run to run
+spread. Two stages: 50.6%, 48 of 81 fixed, 7 broken, 24 requests, 6466.4 seconds, +25.9 points.
+So the check stage buys 15 more fixed cells and no more broken cells, for two and a half times the
+seconds and the same 1.93 GB of weights. That is the receipt for the architecture."
+
+## Shot 6, 1:55 to 2:10: the receipt that the card is legitimate
+
+On screen:
+
+```
+uv run fight.py check-card evidence/fight-card-seed-12345-2stage.json
+uv run fight.py check-card evidence/fight-card-seed-67890-2stage.json
+```
+
+Narration: "And this is the organizers' own check, on both submitted cards. It verifies the referee
+commit is on main, that the hashes match, that every request was local, that the dataset is the
+scored size, and that no prompt carries the answer key. Exit code 0, PASS. It is not a score:
+they rerun the team themselves on a 16 GB machine on a seed they roll when submissions close."
+
+## Shot 7, 2:10 to 2:40: the friction log
+
+On screen, first the error line out of the local fight log, if you still have the run directory:
+
+```
+grep -m2 "502 from Otari" runs/20261128T155020358454Z/fight-log.jsonl
+```
+
+If that directory is gone, open `docs/AUDIT.md` at "The organizer gate" instead, where the same
+lines are quoted.
+
+Then on screen:
+
+```
+powershell.exe -NoProfile -Command "powercfg /query SCHEME_CURRENT SUB_SLEEP STANDBYIDLE"
+```
+
+Narration: "The part that cost me two cards. The gateway answers `HTTP 502 from Otari for
+'ollama:qwen2.5:3b': {\"detail\":\"LLM provider error\"}`, once
+`{\"detail\":\"The gateway could not connect to the provider\"}`, after 53 to 2472 seconds per
+request, and I assumed it was the gateway's timeout. It was the laptop: the AC power plan already
+had every timer at zero, but the battery plan slept after 900 seconds and the machine was on
+battery. When the host sleeps, the gateway loses the provider connection. Twelve requests died that
+way across three fights, ten of them stock-team requests with 10 rows per batch, which is why the
+stock team looked so bad on my first two cards. The fix was `powercfg`, not a prompt: the battery
+timers to zero, the charger in, and three fights in a row ran with zero failed requests on either
+side."
+
+## Shot 8, 2:40 to 3:00: the second seed, the third seed, and the close
+
+On screen:
+
+```
+head -3 evidence/fight-card-seed-67890-2stage.md
+head -3 evidence/fight-card-seed-31337-2stage-insurance.md
+```
+
+Narration: "The second seed, 67890, same configuration: 63.8% against the stock team's 49.3%, so
++14.5 points, zero failed requests, 100% local. And a third seed, 31337, which I fought after the
+two submission cards were already in place: 74.7% against 69.0%, +5.7 points. That third one is the
+least flattering, because the stock team is much stronger on that file, so the honest number is a
+range: ahead on every seed I tried, by between 5.7 and 25.9 points. Three cards, all passing the
+organizers' own check. The repo has the cards, the request logs and the full experiment log, and
+the team file on main hashes to the sha256 printed on every card, so they can rerun exactly this.
+The video link, the repo link and my email go in the DoraHacks form. Thanks."
+
+---
+
+## Checklist before you record
 
 - The card on screen is from a real run, with the seed and row count visible.
-- The voice says the numbers that are on screen. Do not claim a delta you cannot show.
+- The voice says the numbers that are on screen. Do not claim a delta you cannot show, and do not
+  say you won anything: the organizers rerun on their own seed and their own machine.
 - The video is under 3 minutes, has audio, and is a screen recording without AI-generated content.
 - The link goes in `SUBMISSION.md` section 4, and the repo link and the filled in `SUBMISSION.md`
   go to the DoraHacks form.
+
+## If you want a live fight in the video instead of the cards
+
+It is optional and it is slow: a 20-row fight took about two and a half hours on this CPU-only
+laptop, and the machine has to be on AC the whole time. If you do it, this is the command, and it
+has to run in a second window while you talk over the cards:
+
+```
+ROWS=20 SEED=12345 uv run fight.py
+```
+
+The fight prints two lines that matter: the net repair for each team, and the clean cells each one
+broke. [VERIFIED: local environment check, 2026-11-30]

@@ -1,6 +1,6 @@
 # Evidence: the cards behind the numbers in SUBMISSION.md
 
-Three scored fights on the entrant's own laptop, plus the request log of each one. The cards are
+Four scored fights on the entrant's own laptop, plus the request log of each one. The cards are
 the organizer's own `fight-card.json` output, byte for byte; the logs carry request metadata only
 (team, stage, model, provider, rows in and out, seconds, token counts, error text). No dataset rows,
 no prompts, no keys.
@@ -10,10 +10,15 @@ no prompts, no keys.
 | `fight-card-seed-12345-2stage.json` | `20261130T092759050899Z` | 12345 / 50 | `team.yml` `00d1b212c177` | 50.6% | 24.7% | +25.9 | 0 / 0 |
 | `fight-card-seed-67890-2stage.json` | `20261130T003012303091Z` | 67890 / 50 | `team.yml` `00d1b212c177` | 63.8% | 49.3% | +14.5 | 0 / 0 |
 | `fight-card-seed-12345-1stage-ablation.json` | `20261129T211908408945Z` | 12345 / 50 | `team-ablation.yml` `7889388ad4ce` | 32.1% | 28.4% | +3.7 | 0 / 0 |
+| `fight-card-seed-31337-2stage-insurance.json` | `20261130T205759799492Z` | 31337 / 50 | `team.yml` `00d1b212c177` | 74.7% | 69.0% | +5.7 | 0 / 0 |
 
 The first two are the submission candidates. The third is the ablation: the same clean prompt with
 the `check` stage removed, on the same seed and the same file, so the two-stage run can be read as
-"the second stage is what earns the difference" instead of an assertion.
+"the second stage is what earns the difference" instead of an assertion. The fourth is the
+insurance run: a third seed, fought after the submission candidates were already in place, with
+the team file unchanged. It is here because it is the least flattering of the three `team.yml`
+cards, and it shows that the margin follows the seed: the stock team is much stronger on this
+file, and our lead shrinks with it.
 
 ## Verify them
 
@@ -21,6 +26,7 @@ the `check` stage removed, on the same seed and the same file, so the two-stage 
 uv run fight.py check-card evidence/fight-card-seed-12345-2stage.json
 uv run fight.py check-card evidence/fight-card-seed-67890-2stage.json
 uv run fight.py check-card evidence/fight-card-seed-12345-1stage-ablation.json
+uv run fight.py check-card evidence/fight-card-seed-31337-2stage-insurance.json
 ```
 
 Each one exits 0 and prints:
@@ -48,7 +54,15 @@ The stock team is stochastic, so the same seed does not give it the same score t
 measured 42.0% and 40.9% on their reference machine, about a point or two. Both two-stage runs
 above are outside that band.
 
+The seed matters more than the noise. The stock side scored 24.7%, 49.3% and 69.0% on the three
+files above, and our lead over it was +25.9, +14.5 and +5.7 points. The lead shrinks as the stock
+team gets better on the file, so the honest reading of the three cards is "the two-stage team was
+ahead on every seed tried, by between 5.7 and 25.9 points", not "it wins by 25 points". The
+organizers rerun on their own machine and their own seed, where the stock team is stronger than it
+was here.
+
 [VERIFIED: local file evidence/fight-card-seed-12345-2stage.json]
 [VERIFIED: local file evidence/fight-card-seed-67890-2stage.json]
 [VERIFIED: local file evidence/fight-card-seed-12345-1stage-ablation.json]
+[VERIFIED: local file evidence/fight-card-seed-31337-2stage-insurance.json]
 [VERIFIED: local file docs/organizers.md]

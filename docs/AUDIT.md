@@ -879,6 +879,58 @@ The two older cards stay in `runs/` as the record of the machine fault. Their de
 submitted, because the gate rejects them and because their stock sides did not finish. [VERIFIED:
 local file fight-card.md]
 
+### The insurance run: a third seed, with nothing changed
+
+`runs/20261130T205759799492Z`, seed 31337, `TEAM=team.yml ROWS=50 PRESET=medium`, started
+2026-11-30 21:57 local and finished 2026-12-01 04:33 local. No prompt, no team file and no `.env`
+setting was changed for it. This team: net repair 74.7%, 68 of 87 dirty cells fixed, 3 clean cells
+broken, 10098.7 request seconds, 22 requests, 0 failed requests, 100% of requests served locally.
+The stock side of the same fight: 69.0%, 61 of 87 fixed, 1 broken, 14454.4 seconds, 12 requests,
+0 failed requests. Delta +5.7 points. `uv run fight.py check-card` exits 0 with "fight-card.json:
+PASS. Referee commit is on main, hashes match, local, scored config, no answer-key flags."
+[VERIFIED: local file fight-card.md]
+
+Two facts came out of it that belong in the entry rather than in a footnote. The stock team's own
+score moves a lot from seed to seed, 24.7%, 49.3% and 69.0% on the three files, and this team's
+lead over it was +25.9, +14.5 and +5.7 points, so the lead is positive on every seed tried and
+shrinks as the stock team gets stronger on the file. And the amount column is the one column where
+the stock team is ahead on this file, 93.8% against 81.2%, which is the weak spot E13 names. The
+card is in `evidence/fight-card-seed-31337-2stage-insurance.json` with its request log, labelled as
+the insurance run, and it is not one of the two submitted cards. [VERIFIED: local file
+evidence/fight-card-seed-31337-2stage-insurance.json]
+
+Two things had to be fixed before this fight could run, and both are worth recording. The first
+attempt at it loaded the model cold, and the probe in the launcher cancelled the load when its own
+client disconnected: Ollama logged "499 client connection closed before llama-server finished
+loading" and then "Load failed: context canceled". The launcher now waits 900 seconds, but on a
+loaded machine the load itself needs longer than that, so the fight was started directly and the
+referee's own preflight, with `TIMEOUT_SECONDS=3600`, owned the load window. The second fact is
+that with other work on the same four logical CPUs, Ollama generated at 0.18 to 0.23 tokens per
+second instead of the 0.7 to 0.9 it manages when the machine is quiet, and a stock request of ten
+rows then takes about 3200 seconds instead of about 900. The first two requests of that fight took
+3192.2 and 3463.6 seconds; after the other sessions were paused the rest ran between 384 and 906
+seconds. A fight on this machine needs the box to itself, and the card's seconds are a property of
+the box as much as of the prompts. [VERIFIED: local run directory, local Ollama journal]
+
+## The human-facing material, prepared for the entrant
+
+`SUBMISSION.md` section 3 now carries a drafted answer to each of the three feedback questions, and
+section 5 a requirement checklist, both written with the measured numbers and both marked for the
+entrant to confirm. The drafts quote the real error lines out of the fight logs, so they can be
+checked against `evidence/`. These are the two lines as they are in
+`runs/20261128T155020358454Z/fight-log.jsonl`, the shortest failed stock request of that fight and
+the longest:
+
+```
+{"team": "stock", "stage": "check", "model": "qwen2.5:3b", "provider": "unknown", "rows_in": 10, "rows_out": 0, "seconds": 53.46519968999928, "prompt_tokens": 0, "completion_tokens": 0, "unparsed": 10, "error": "HTTP 502 from Otari for 'ollama:qwen2.5:3b': {\"detail\":\"The gateway could not connect to the provider\"}"}
+{"team": "stock", "stage": "clean", "model": "qwen2.5:3b", "provider": "unknown", "rows_in": 10, "rows_out": 0, "seconds": 2472.4774624170022, "prompt_tokens": 0, "completion_tokens": 0, "unparsed": 10, "error": "HTTP 502 from Otari for 'ollama:qwen2.5:3b': {\"detail\":\"LLM provider error\"}"}
+```
+
+`docs/DEMO.md` is now a shot-by-shot recording script of at most three minutes: eight shots with
+time codes, the exact command for each one, the narration, and where every number comes from. Every
+command in it was run before the script was written, and the two `check-card` commands it shows
+print `PASS` with exit code 0. [VERIFIED: local file docs/DEMO.md]
+
 ## What was not verified, and why
 
 A fight has finished, so the earlier blocker is gone. What is still missing is listed here.
@@ -891,16 +943,20 @@ Unverified, because the run was not done:
   one-stage and the two-stage runs have a stock side without failed requests. A one-stage run on
   seed 67890 would put the E7 comparison on two seeds.
 - The organizers' rerun on a 16 GB machine, and on their own unpublished seed.
-- A dedicated stock against stock run, `TEAM=teams/stock.yml`, which E6 asks for. The band comes
-  from the stock side of three real fights instead: 28.4% and 24.7% on the seed 12345 file with no
-  failed request, a 3.7 point spread. Two samples are a band, not a distribution.
+- A dedicated stock against stock run, `TEAM=teams/stock.yml`, which E6 asks for. Two of them are
+  running now on seed 31337, where the stock side scored 69.0% in the insurance fight and our lead
+  there was the smallest of the three, so the band on that file is the open question. Until they
+  finish, the band comes from the stock side of three real fights: 28.4% and 24.7% on the seed
+  12345 file with no failed request, a 3.7 point spread. Two samples are a band, not a
+  distribution.
 
 Unverified, because it cannot be checked from here:
 
 - Whether the model will behave the same way on hardware with a GPU. The whole run above was CPU
   bound on an Intel Core i7-5500U with no GPU at all.
-- Whether the prompts hold on a different messy file. The corpus is generated from a seed, and only
-  two files were fought at the scored size.
+- Whether the prompts hold on a different messy file. The corpus is generated from a seed, and
+  three files were fought at the scored size, 12345, 67890 and 31337. The stock team's score on
+  them was 24.7%, 49.3% and 69.0%, so the file matters as much as the seed label.
 
 Verified, in this environment:
 
@@ -920,16 +976,22 @@ Verified, in this environment:
 - Docker 28.0.1 and Compose v2.33.1 run inside WSL, the Otari container reaches the Ollama
   instance in this distro, and the card records that every request was served locally.
 - Three cards pass the organizer's own `check-card` with exit code 0, and the two that fail it
-  fail only on the stock team's lost requests.
+  fail only on the stock team's lost requests. With the insurance card there are four passing
+  cards in `evidence/`, three of them for `team.yml` and one for the ablation.
 - The test suite covers the referee, the grader, the pipeline and the team loader, but not the
   model behaviour.
 
 ## Remaining risks
 
-1. Two seeds, two clean cards, and a stock band of 3.7 points. The submitted deltas are +25.9
-   points on seed 12345 and +14.5 on seed 67890, both measured with no failed request on either
-   side, and both several times the stock's own run to run spread. The earlier +33.3 and +47.8
-   point cards are not submitted, because their stock sides did not finish.
+1. Three seeds, three clean `team.yml` cards, and a stock band of 3.7 points on one of the three
+   files. The submitted deltas are +25.9 points on seed 12345 and +14.5 on seed 67890, both
+   measured with no failed request on either side. The insurance card on seed 31337 is +5.7
+   points, also with no failed request on either side, and it is the smallest lead: the stock
+   team's own score on that file was 69.0%, far above the 24.7% and 49.3% it got on the other
+   two. The honest reading is "ahead on every seed tried, by between 5.7 and 25.9 points", and
+   the stock against stock control on the seed 31337 file is what decides whether +5.7 is outside
+   the noise there. The earlier +33.3 and +47.8 point cards are not submitted, because their stock
+   sides did not finish.
 2. The prompts are longer than the stock ones, because they carry the rule text, the vendor list
    and the synonym list. That costs prompt tokens and seconds, and seconds are scored: the two
    submitted cards show 48387 and 46384 prompt tokens against the stock team's 17570 and 17575.
@@ -941,9 +1003,11 @@ Verified, in this environment:
    the stock team's 24 and 2, with 0 real rows dropped and 0 failed requests on both submitted
    cards.
 5. The scoring seed is unpublished and the organizers rerun on a 16 GB machine. A delta that holds
-   on one seed may not hold on another, so E5 exists and both seeds are submitted.
+   on one seed may not hold on another, so E5 exists, two seeds are submitted, and the third seed
+   is in `evidence/` as the insurance run.
 6. The stock team has a run to run spread, so a small delta means nothing on its own. E6 measures
-   that spread, and the one-stage team's +3.7 point delta on seed 12345 is inside it.
+   that spread, and the one-stage team's +3.7 point delta on seed 12345 is inside it. The same
+   question is open for the insurance run's +5.7 points on seed 31337.
 7. `docs/RUNBOOK.md` has still not been executed end to end by a human, because it was written for
    a machine that had neither Docker nor Ollama. Its commands come from the Makefile, the referee
    and `.env.example`, and the environment steps in section 0.2 were really executed, but the first

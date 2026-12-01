@@ -1,0 +1,210 @@
+{
+  "schema_version": 2,
+  "request_timing": "includes_failed_requests",
+  "generated_at": "2026-12-01T04:33:28+00:00",
+  "dataset": {
+    "seed": 31337,
+    "preset": "medium",
+    "rows": 50,
+    "messy_rows": 54,
+    "sha256": "3af8414a628a"
+  },
+  "machine": {
+    "os": "Linux 5.15.167.4-microsoft-standard-WSL2",
+    "arch": "x86_64",
+    "python": "3.12.3",
+    "cpu": "Intel(R) Core(TM) i7-5500U CPU @ 2.40GHz",
+    "ram_gb": 9,
+    "gpu": "none detected",
+    "gpu_note": ""
+  },
+  "gateway": {
+    "otari_url": "http://localhost:8000",
+    "otari_version": "0.54.0",
+    "ollama_version": "0.40.18",
+    "ollama_url_from_docker": "http://172.24.20.19:11434",
+    "integrity": {
+      "referee": {
+        "code_sha256": "f8ffb651e804",
+        "git": "c90c3df",
+        "files": [
+          "corrupt.py",
+          "grade.py",
+          "pipeline.py",
+          "referee.py",
+          "team.py",
+          "card.py",
+          "otari.py",
+          "integrity.py"
+        ]
+      },
+      "model_digests": {
+        "qwen2.5:3b": "357c53fb659c"
+      },
+      "prompt_bytes": {
+        "team": 8521,
+        "stock": 1746
+      },
+      "prompt_leaks": {
+        "team": [],
+        "stock": []
+      }
+    }
+  },
+  "stock": {
+    "name": "stock",
+    "file": "teams/stock.yml",
+    "sha256": "13571dac3037",
+    "models": [
+      "qwen2.5:3b"
+    ],
+    "repair_pct": 69.0,
+    "problems": 87,
+    "fixed": 61,
+    "broken": 1,
+    "accuracy_pct": 89.2,
+    "per_column_repair_pct": {
+      "date": 77.3,
+      "vendor": 52.4,
+      "amount": 93.8,
+      "category": 58.3,
+      "note": 100.0
+    },
+    "dup_kept": 0,
+    "dropped": 0,
+    "junk_kept": 0,
+    "rows_out": 50,
+    "seconds": 14454.4,
+    "requests": 12,
+    "unparsed_rows": 1,
+    "failed_requests": 0,
+    "refused_drops": 44,
+    "weights_gb": 1.93,
+    "repair_per_gb": 35.8,
+    "local_requests_pct": 100.0,
+    "otari_usage": {
+      "requests": 12,
+      "errors": 0,
+      "prompt_tokens": 17144,
+      "completion_tokens": 6453,
+      "avg_gateway_latency_ms": 1201465,
+      "cost_usd": 0.0
+    },
+    "stages": [
+      {
+        "name": "clean",
+        "model": "qwen2.5:3b",
+        "requests": 6,
+        "rows": 54,
+        "seconds": 9645.5,
+        "unparsed": 1,
+        "failed_requests": 0,
+        "local_requests": 6,
+        "prompt_tokens": 9043,
+        "completion_tokens": 3200,
+        "token_share_pct": 51.9,
+        "time_share_pct": 66.7,
+        "provider_requests": {
+          "ollama": 6
+        }
+      },
+      {
+        "name": "check",
+        "model": "qwen2.5:3b",
+        "requests": 6,
+        "rows": 53,
+        "seconds": 4808.9,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 6,
+        "prompt_tokens": 8101,
+        "completion_tokens": 3253,
+        "token_share_pct": 48.1,
+        "time_share_pct": 33.3,
+        "provider_requests": {
+          "ollama": 6
+        }
+      }
+    ]
+  },
+  "team": {
+    "name": "conservative-local",
+    "file": "team.yml",
+    "sha256": "00d1b212c177",
+    "models": [
+      "qwen2.5:3b"
+    ],
+    "repair_pct": 74.7,
+    "problems": 87,
+    "fixed": 68,
+    "broken": 3,
+    "accuracy_pct": 91.2,
+    "per_column_repair_pct": {
+      "date": 86.4,
+      "vendor": 61.9,
+      "amount": 81.2,
+      "category": 79.2,
+      "note": 100.0
+    },
+    "dup_kept": 0,
+    "dropped": 0,
+    "junk_kept": 0,
+    "rows_out": 50,
+    "seconds": 10098.7,
+    "requests": 22,
+    "unparsed_rows": 1,
+    "failed_requests": 0,
+    "refused_drops": 40,
+    "weights_gb": 1.93,
+    "repair_per_gb": 38.7,
+    "local_requests_pct": 100.0,
+    "otari_usage": {
+      "requests": 22,
+      "errors": 0,
+      "prompt_tokens": 44448,
+      "completion_tokens": 6401,
+      "avg_gateway_latency_ms": 458458,
+      "cost_usd": 0.0
+    },
+    "stages": [
+      {
+        "name": "clean",
+        "model": "qwen2.5:3b",
+        "requests": 11,
+        "rows": 54,
+        "seconds": 5417.8,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 11,
+        "prompt_tokens": 22129,
+        "completion_tokens": 3343,
+        "token_share_pct": 50.1,
+        "time_share_pct": 53.6,
+        "provider_requests": {
+          "ollama": 11
+        }
+      },
+      {
+        "name": "check",
+        "model": "qwen2.5:3b",
+        "requests": 11,
+        "rows": 51,
+        "seconds": 4680.9,
+        "unparsed": 1,
+        "failed_requests": 0,
+        "local_requests": 11,
+        "prompt_tokens": 22319,
+        "completion_tokens": 3058,
+        "token_share_pct": 49.9,
+        "time_share_pct": 46.4,
+        "provider_requests": {
+          "ollama": 11
+        }
+      }
+    ]
+  },
+  "result": {
+    "delta_points": 5.7,
+    "winner": "conservative-local"
+  }
+}
