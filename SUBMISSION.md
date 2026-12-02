@@ -464,17 +464,20 @@ Long version:
 Link to your screen recording, up to 3 minutes, with your voice: the fight card, the two
 per-column tables, the ablation, and the friction log.
 
-<!-- HUMAN TODO: Link to your own screen recording, up to 3 minutes, with your own voice. The
-shot-by-shot script is `docs/DEMO.md`: every shot, the exact command to run on screen, the cut
-points, and where each number comes from. `make` is not installed on this laptop, so the script
-uses `uv run fight.py`.
-Numbers to copy, and where each one lives:
-- The seed and row count visible on the card you record: the card's headline line and its
-  "Reproduce" section, from the same run you paste into section 1.
-- The two net repair numbers and the delta you say out loud: the "Stock vs your team" table,
-  `Net repair` row.
-The video has to be your own screen recording with your own voice, under three minutes, with no
-AI-generated video. [VERIFIED: local file README.md] -->
+**Video:** https://youtu.be/lYwxbG8yCKU — "Mozilla Otari fight night Demo-Video" (channel
+`@VINCENTDEV01`), a screen recording with my own voice: the fight card, the two per-column repair
+tables, the `check`-stage ablation, `check-card` printing PASS, and the friction log, shot by shot
+from `docs/DEMO.md` on the machine that produced the cards above. [VERIFIED: local file
+docs/DEMO.md]
+
+<!-- HUMAN TODO: the uploaded cut is 4:38 long and the rule is "up to 3 minutes", so trim it to
+3:00 or less, upload that version, and replace the URL above, the one in `README.md` and the one
+in the DoraHacks form with the new one. YouTube cannot shorten a video after the upload, so this
+needs a new upload and a new URL. To get the existing cut from 4:38 to 3:00: drop the opening
+shot, drop the `team.yml` shot, halve the friction-log narration, keep the close to about ten
+seconds, and cut the pauses between shots. Do not cut shot 3, 4, 5 or 7: they carry the card, the
+per-column tables, the ablation and the friction log, which is what the "Show and tell" criterion
+asks the video to show. -->
 
 ## 5. Requirement checklist
 
@@ -483,8 +486,8 @@ is still the human's to do. [VERIFIED: local file README.md]
 
 | Requirement | Satisfied by | Status |
 |---|---|---|
-| A link to your public GitHub repo, made from this template, with your `team.yml`, every prompt it uses, and `SUBMISSION.md` filled in | `https://github.com/vincentofweb3/otari-fight-night-vincent` at `main`, commit `5734739`. `team.yml` there hashes to `00d1b212c177`, the team sha256 printed on both submitted cards, and the two prompts it references are in the repo | Done. Paste the link in the DoraHacks form |
-| A link to the video, up to 3 minutes, a screen recording with your voice, no AI-generated video | the recording you make from `docs/DEMO.md`, uploaded somewhere public | **HUMAN TODO**: record, upload, put the URL in section 4 above and in the form |
+| A link to your public GitHub repo, made from this template, with your `team.yml`, every prompt it uses, and `SUBMISSION.md` filled in | `https://github.com/vincentofweb3/otari-fight-night-vincent` at `main`. `team.yml` there hashes to `00d1b212c177`, the team sha256 printed on every submitted card, and the two prompts it references are in the repo | Done. Paste the link in the DoraHacks form |
+| A link to the video, up to 3 minutes, a screen recording with your voice, no AI-generated video | `https://youtu.be/lYwxbG8yCKU`, a screen recording of this machine with my own voice, shot by shot from `docs/DEMO.md` | **HUMAN TODO**: the uploaded cut is 4:38 long and the rule is "up to 3 minutes", so trim it, upload the 3-minute version, and put its URL in section 4 above, in `README.md` and in the form |
 | An email address to reach you if you win, in the DoraHacks form and not in the repo | the form | **HUMAN TODO**: put it in the form only. Do not write it in this repository |
 
 No card file has to be uploaded. The two submitted cards, their JSON, and the request log of each

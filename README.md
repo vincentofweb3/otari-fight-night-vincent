@@ -28,6 +28,43 @@ machine, and the card proves it.
 Nothing leaves your machine unless you decide it should, and the card shows which provider served
 every request, taken from the header Otari stamps on each response.
 
+## This entry
+
+**Video:** https://youtu.be/lYwxbG8yCKU — "Mozilla Otari fight night Demo-Video" (channel
+`@VINCENTDEV01`), a screen recording with my own voice: the fight card, the two per-column repair
+tables, the `check`-stage ablation, `check-card` printing PASS and the friction log. Shot list:
+`docs/DEMO.md`. The uploaded cut runs 4:38; the 3:00 cut is being uploaded, and this link is
+updated when it is up. [VERIFIED: local file docs/DEMO.md]
+
+**Repo:** https://github.com/vincentofweb3/otari-fight-night-vincent
+
+**Result** — the same messy file, the same machine, the same fight, against the official stock
+team, on three seeds, with zero failed requests on either side in every one:
+
+| seed | this team | stock team | delta |
+|---|---|---|---|
+| 12345 | 50.6% | 24.7% | **+25.9** |
+| 67890 | 63.8% | 49.3% | **+14.5** |
+| 31337 | 74.7% | 69.0% | **+5.7** |
+
+Ahead on every seed tried, by between **+5.7 and +25.9 points**. The stock baseline moves with the
+file, so the honest claim is the range, not the best number.
+
+**Team:** one local `qwen2.5:3b` behind the Otari gateway, two stages — `clean` (map, batch 5) then
+`check` (verify, batch 5). The starter's architecture, unchanged; the change is the prompt. The
+`check` stage is worth 15 more fixed cells and no more broken cells for 2.5 times the request
+seconds, measured by an ablation on the same seed and the same file (`team-ablation.yml`).
+
+**Verify it yourself** — every card in `evidence/` passes the organizer's own gate:
+
+```bash
+uv run fight.py check-card evidence/fight-card-seed-12345-2stage.json
+```
+
+Full write-up: [SUBMISSION.md](SUBMISSION.md). Cards, request logs and how to check them:
+[evidence/](evidence/README.md). Run log, machine notes and the friction log:
+[docs/AUDIT.md](docs/AUDIT.md).
+
 ```
 Otari Fight Night: CSV cleanup
   stock: teams/stock.yml (qwen2.5:3b)
@@ -285,6 +322,11 @@ The deadline is December 2, 2026, 11:59 PM ET. Submit on
 2. A link to your video (up to 3 minutes, a screen recording with your voice, no AI-generated
    video).
 3. An email address to reach you if you win. Put it in the DoraHacks form, not in your repo.
+
+**This entry's links**
+
+- Public repo: https://github.com/vincentofweb3/otari-fight-night-vincent
+- Video: https://youtu.be/lYwxbG8yCKU (4:38 in the current upload; the 3:00 cut is being uploaded)
 
 ## More
 

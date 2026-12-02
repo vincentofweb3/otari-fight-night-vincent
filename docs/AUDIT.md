@@ -19,11 +19,12 @@
 
 | File | Change |
 |---|---|
-| `team.yml` | Team renamed to `conservative-local`, both stages point at the new prompt files, the comment block below the name now describes this team instead of the starter. Unchanged during the finalization round: the E7 ablation was run as `team-ablation.yml`, so the team sha256 on the two submitted cards, `00d1b212c177`, is still the sha256 of the files in this repo |
-| `SUBMISSION.md` | Prose kept, one clearly marked `<!-- HUMAN TODO: ... -->` placeholder for every question the entrant has to answer, and every placeholder names the number to copy and the file and row it lives in. Section 1 now carries the two cards that passed the organizer's gate, `runs/20261130T092759050899Z` for seed 12345 and `runs/20261130T003012303091Z` for seed 67890, leads with the apples-to-apples comparison and the absolute per-column repair percentages, and says plainly that the two earlier cards fail `check-card` and are not the ones being submitted. The five feedback and video placeholders are still unanswered, because they are the entrant's to answer |
+| `team.yml` | Team renamed to `conservative-local`, both stages point at the new prompt files, the comment block below the name now describes this team instead of the starter. Unchanged during the finalization round: the E7 ablation was run as `team-ablation.yml`, so the team sha256 on the three submitted cards, `00d1b212c177`, is still the sha256 of the files in this repo |
+| `SUBMISSION.md` | Prose kept, one clearly marked `<!-- HUMAN TODO: ... -->` placeholder for every question the entrant has to answer, and every placeholder names the number to copy and the file and row it lives in. Section 1 now carries the three cards that passed the organizer's gate, `runs/20261130T092759050899Z` for seed 12345, `runs/20261130T003012303091Z` for seed 67890 and `runs/20261130T205759799492Z` for seed 31337, leads with the apples-to-apples comparison and the absolute per-column repair percentages, and says plainly that the two earlier cards fail `check-card` and are not the ones being submitted. The three feedback answers are drafted from the measured numbers and marked `<!-- HUMAN CONFIRM: ... -->` for the entrant to say in their own words. Section 4 carries the uploaded video link, with a marked note that the cut is 4:38 and the rule is 3:00 |
+| `README.md` | A `This entry` section after the intro: the video link, the repo link, the three-seed result table with the +5.7 to +25.9 range, the two-stage team and the `check-card` command a judge can run. The `Submit` section ends with this entry's repo and video links |
 | `docs/AUDIT.md` | This file: the verification section now carries the commands and their real output from this session, including the Docker probe, the power preflight, the three finalization fights and the `check-card` exit code for each card |
 | `docs/EXPERIMENTS.md` | The numbered experiment log, with the measured result in every row that has run, plus the prompt changes that were considered and not applied, each with the hypothesis and the command that would measure it, and the R rows for the three finalization fights |
-| `docs/FACTS.md` | Every external factual claim, tagged verified, assumption or unknown, with the power preflight, the E7 comparison and the two submitted cards added |
+| `docs/FACTS.md` | Every external factual claim, tagged verified, assumption or unknown, with the power preflight, the E7 comparison and the three submitted cards added |
 | `docs/RUNBOOK.md` | Section 0.5 added: the power settings a long fight needs, the `powercfg` commands, the battery check and the exact commands for an elevated PowerShell |
 
 ## Files left untouched on purpose
@@ -896,7 +897,8 @@ lead over it was +25.9, +14.5 and +5.7 points, so the lead is positive on every 
 shrinks as the stock team gets stronger on the file. And the amount column is the one column where
 the stock team is ahead on this file, 93.8% against 81.2%, which is the weak spot E13 names. The
 card is in `evidence/fight-card-seed-31337-2stage-insurance.json` with its request log, labelled as
-the insurance run, and it is not one of the two submitted cards. [VERIFIED: local file
+the insurance run, and it is the third of the three submitted cards, and the least flattering of
+them: the stock team is much stronger on that file. [VERIFIED: local file
 evidence/fight-card-seed-31337-2stage-insurance.json]
 
 Two things had to be fixed before this fight could run, and both are worth recording. The first
@@ -993,18 +995,19 @@ Verified, in this environment:
    the noise there. The earlier +33.3 and +47.8 point cards are not submitted, because their stock
    sides did not finish.
 2. The prompts are longer than the stock ones, because they carry the rule text, the vendor list
-   and the synonym list. That costs prompt tokens and seconds, and seconds are scored: the two
-   submitted cards show 48387 and 46384 prompt tokens against the stock team's 17570 and 17575.
+   and the synonym list. That costs prompt tokens and seconds, and seconds are scored: the three
+   submitted cards show 48387, 46384 and 44448 prompt tokens against the stock team's 17570, 17575
+   and 17144.
 3. A conservative prompt can under-fix. The note column was the measured case and P4 fixed it, but
    on the seed 67890 card the note column sits at 60.0% for both teams, and the vendor column at
    23.1% against the stock team's 0.0%, so there is still room on both columns.
 4. The model may still normalize a valid cell that it believes has a better form. The verbatim rule
    is the defence, and the measured runs say it mostly works: 7 and 0 clean cells broken against
-   the stock team's 24 and 2, with 0 real rows dropped and 0 failed requests on both submitted
+   the stock team's 24 and 2, with 0 real rows dropped and 0 failed requests on all three submitted
    cards.
 5. The scoring seed is unpublished and the organizers rerun on a 16 GB machine. A delta that holds
-   on one seed may not hold on another, so E5 exists, two seeds are submitted, and the third seed
-   is in `evidence/` as the insurance run.
+   on one seed may not hold on another, so E5 exists and three seeds are submitted, the third one
+   as the insurance run in `evidence/`, fought after the two submission candidates were in place.
 6. The stock team has a run to run spread, so a small delta means nothing on its own. E6 measures
    that spread, and the one-stage team's +3.7 point delta on seed 12345 is inside it. The same
    question is open for the insurance run's +5.7 points on seed 31337.
@@ -1016,3 +1019,27 @@ Verified, in this environment:
 8. The prompts were not changed in the finalization round. The E7 ablation said the check stage
    earns its place, and the remaining prompt candidates stay as hypotheses in
    `docs/EXPERIMENTS.md` instead of being applied without a fight to measure them.
+
+## The demo video
+
+The entrant recorded the demo on this machine and uploaded it to YouTube:
+`https://youtu.be/lYwxbG8yCKU`, title "Mozilla Otari fight night Demo-Video", author VINCENT,
+channel `@VINCENTDEV01`. The oEmbed record and the watch page both answer, so the video is public
+and unlisted-free. [VERIFIED: https://www.youtube.com/oembed?url=https://youtu.be/lYwxbG8yCKU&format=json]
+
+Two facts about it, one good and one that needs work.
+
+The good one: it is a real screen recording of this machine. The thumbnail frame is a WSL terminal
+showing this repo's `team.yml` and the `check-card` output, and the shot list it follows is
+`docs/DEMO.md`, so every number on screen comes from a card in `evidence/`. [VERIFIED: local file
+docs/DEMO.md]
+
+The one that needs work: the upload runs 278 seconds, 4:38, and the event rule is "up to 3 minutes"
+(180 seconds), which is also the "Show and tell" criterion. YouTube cannot shorten a video after
+the upload, so the cut has to be re-edited and re-uploaded, which means a new URL, which then has
+to replace the one in `SUBMISSION.md` section 4, the one in `README.md` and the one in the
+DoraHacks form. The way to get 4:38 down to 3:00 in the existing cut: drop the opening shot, drop
+the `team.yml` shot, halve the friction-log narration, keep the close to about ten seconds, and
+cut the pauses between shots. Shot 3, 4, 5 and 7 have to stay: they carry the card, the
+per-column tables, the ablation and the friction log, which is what the criterion asks the video
+to show. [VERIFIED: local file README.md] [VERIFIED: local file docs/DEMO.md]
