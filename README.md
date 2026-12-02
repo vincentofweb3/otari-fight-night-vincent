@@ -48,7 +48,10 @@ team, on three seeds, with zero failed requests on either side in every one:
 | 31337 | 74.7% | 69.0% | **+5.7** |
 
 Ahead on every seed tried, by between **+5.7 and +25.9 points**. The stock baseline moves with the
-file, so the honest claim is the range, not the best number.
+file, so the honest claim is the range, not the best number. The seed 31337 card is reported but
+not claimed: stock-versus-stock control runs on that same file put the stock team's own spread at
+10.4 points, wider than our +5.7 lead there. The claim that survives the control is the +25.9 on
+seed 12345, where the stock team's spread is 3.7 points.
 
 **Team:** one local `qwen2.5:3b` behind the Otari gateway, two stages — `clean` (map, batch 5) then
 `check` (verify, batch 5). The starter's architecture, unchanged; the change is the prompt. The

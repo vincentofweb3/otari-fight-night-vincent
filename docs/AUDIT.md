@@ -1020,6 +1020,34 @@ Verified, in this environment:
    earns its place, and the remaining prompt candidates stay as hypotheses in
    `docs/EXPERIMENTS.md` instead of being applied without a fight to measure them.
 
+## The control runs, and the second kind of 502
+
+Two stock-versus-stock fights on the seed 31337 file (sha256 `3af8414a628a`) ran on 2026-12-01 to
+measure how far the stock team moves on its own. Run 1, `runs/20261201T050704889458Z`: stock side
+58.6% with 0 failed requests, stock side as "yours" 58.6% with 2 failed requests. Run 2,
+`runs/20261201T071803086823Z`: 59.8% and 62.1%, both clean. Both cards pass the organizer gate
+from `evidence/`.
+
+With the stock sample of the submitted seed 31337 fight (69.0%, clean), four clean samples of the
+same stock configuration on that file scored 58.6%, 59.8%, 62.1% and 69.0%: a 10.4 point spread.
+That is wider than the +5.7 point delta of the submitted seed 31337 card, so the entry reports that
+card and does not claim it. The claim that survives the control is the +25.9 points on seed 12345,
+where the stock team's own spread on that file is 3.7 points, plus the +14.5 on seed 67890, which
+is one measured fight with no band measured on that file. [VERIFIED: local file
+evidence/control-card-stock-vs-stock-seed-31337-run1.json] [VERIFIED: local file
+evidence/control-card-stock-vs-stock-seed-31337-run2.json]
+
+The two failed requests of control run 1 are worth a second look, because they carry the same 502
+text as the battery sleep and they are not the same fault. The first died after 157.96 seconds
+with `HTTP 502 from Otari for 'ollama:qwen2.5:3b': {"detail":"LLM provider error"}`, the second
+after 20.10 seconds with `{"detail":"The gateway could not connect to the provider"}`, and that
+second text is what a gateway answers when Ollama is not listening at all. At the time of writing
+the machine was on battery again (BatteryStatus 1, 26% charge) and Ollama was not running, with
+the AC and DC sleep timers both at 0, so the sleep explanation does not cover this pair: the
+provider was simply not there. The two causes are the same symptom and different faults, and the
+second one is why a fight does not survive a WSL restart. [VERIFIED: local file
+runs/20261201T050704889458Z/fight-log.jsonl] [VERIFIED: local environment check, 2026-12-02]
+
 ## The demo video
 
 The entrant recorded the demo on this machine and uploaded it to YouTube:

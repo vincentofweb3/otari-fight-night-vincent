@@ -44,6 +44,27 @@ not the best number. Seed 31337 was fought after the two cards above, as insuran
 earlier run had used; its card and request log are in `evidence/`, and it is listed here for the
 same reason the other two are: a claim the organizers can check.
 
+The stock team is stochastic, so before quoting a delta we measured how far it moves on its own.
+Two control fights, the stock team against itself on the seed 31337 file, are in `evidence/` and
+pass the organizer's gate:
+
+| stock team's own runs on the seed 31337 file | net repair | failed requests |
+|---|---|---|
+| control run 1, stock side | 58.6% | 0 |
+| control run 1, "yours" side | 58.6% | 2, excluded |
+| control run 2, stock side | 59.8% | 0 |
+| control run 2, "yours" side | 62.1% | 0 |
+| the submitted seed 31337 fight, stock side | 69.0% | 0 |
+
+Four clean samples of the same stock configuration on that file, so a **10.4-point spread**. That
+is wider than the +5.7 point delta of the seed 31337 card, so that card is reported and not
+claimed: on that file the stock team is strong enough and noisy enough that our lead sits inside
+its own spread. The claim that survives the control is the one from the seed where the stock's
+spread is small: on seed 12345 it scored 24.7% and 28.4%, a 3.7-point band, against our +25.9
+points. On seed 67890 the lead is +14.5 points in one measured fight, with no control band measured
+on that file, so that one stands as a single fight and not as a band-backed result.
+[VERIFIED: local file evidence/README.md]
+
 Absolute repair rate per column, the share of the dirty cells in that column that were repaired.
 Stock against this team:
 
@@ -328,7 +349,8 @@ Short version, about 70 words:
 > `{"detail":"The gateway could not connect to the provider"}`), after 53.5 to 2472.5 seconds each;
 > ten of the twelve were stock-team requests.
 > On mains power, with the battery timers at zero, three fights in a row ran with zero failed
-> requests.
+> requests. A later control run lost two more, with the same symptom and a different cause: the
+> gateway could not reach Ollama at all, because Ollama was not running.
 
 Long version, with the steps:
 
@@ -364,6 +386,13 @@ Long version, with the steps:
 >    `powercfg /setactive SCHEME_CURRENT`, and the charger plugged in for the whole fight. After
 >    that, three consecutive 50-row fights ran with zero failed requests on either side.
 >
+>    The same 502 turned up once more later, with a different cause. A control fight on 2026-12-01
+>    lost two requests: one after 157.96 seconds with `{"detail":"LLM provider error"}` and one after
+>    20.10 seconds with `{"detail":"The gateway could not connect to the provider"}`, and the second
+>    one is what the gateway says when Ollama is not listening at all. The sleep timers were already
+>    at zero on both power plans then, so the sleep explanation does not cover it: the provider was
+>    not there. Same symptom, different fault.
+>
 > Two more things worth knowing: a fight does not survive a WSL restart, because the referee, the
 > gateway and Ollama all live inside that virtual machine, and `make` is not installed in WSL, so
 > every command here is `uv run fight.py`.
@@ -373,6 +402,8 @@ Long version, with the steps:
   `runs/20261128T052128777857Z/fight-log.jsonl` (2, both on the stock side) and
   `runs/20261128T155020358454Z/fight-log.jsonl` (9: 8 stock, 1 ours). Twelve in all, ten of them
   stock-team requests. The error text is quoted verbatim from those lines.
+- The two later failures with the other cause: `runs/20261201T050704889458Z/fight-log.jsonl`, both
+  on the second side of the control fight, 157.96 and 20.10 seconds.
 - The referee's own timeout: `runs/20261127T174758009242Z/fight-log.jsonl`, 1808.7 seconds.
 - The OOM kill, the Ollama load timeout, the container wait and the power settings:
   `docs/AUDIT.md`, sections "Environment bring-up" and "The organizer gate".
