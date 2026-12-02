@@ -11,6 +11,36 @@ shell command. [VERIFIED: local environment check, 2026-11-30]
 Total length 3:00. The cut points are below. Record the shots in order; if you are short on time,
 drop shot 2 (the team file) and shot 8 (the close), never shot 3, 4 or 5, which carry the result.
 
+## If you are trimming the 4:38 upload instead of re-recording
+
+The uploaded cut runs 4:38 and the rule is "up to 3 minutes", so 98 seconds have to come out. The
+submission asks for `make fight` running; `make` is not installed on this laptop, so the scored
+fights were run as `TEAM=team.yml SEED=12345 PRESET=medium ROWS=50 uv run fight.py`, the same
+script the Makefile calls. The console output of the three scored fights is in
+`evidence/fight-stdout-seed-12345.log`, `evidence/fight-stdout-seed-67890.log` and
+`evidence/fight-stdout-seed-31337.log`, so the fight can be shown as its own output, which is what
+the requirement asks for:
+
+```
+head -8 evidence/fight-stdout-seed-12345.log
+grep -E "net repair|saved run" evidence/fight-stdout-seed-12345.log
+```
+
+Cut list for the existing upload, in this order, until the running time is 3:00 or less:
+
+| what | how much | why |
+|---|---|---|
+| the opening shot (`ls`) | 15 s | the repo and the entry are already in the README |
+| the `team.yml` shot | 25 s | keep 5 s of it and point at `model`, `batch: 5` and the two stage names |
+| the pauses and the typing waits | 30-40 s | cut them tight |
+| the friction-log narration | 15 s | keep the 502 line and the battery sentence, drop the walk-through |
+| the close | 10 s | keep the two other seed cards and the range sentence |
+
+Keep, in this order: the fight output above (10 s), the seed 12345 card and the +25.9 (25 s), the
+two per-column tables (20 s), the ablation, one stage against two (25 s), `check-card` printing
+PASS (15 s), the friction log with the 502 and the power fix (25 s), and the close (10 s). That is
+about 2:55, and it shows everything the submission asks the video to show.
+
 | Shot | Time | What is on screen | Where the numbers come from |
 |---|---|---|---|
 | 1 | 0:00-0:15 | the repo root, `ls` | - |

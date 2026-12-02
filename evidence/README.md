@@ -33,6 +33,12 @@ uv run fight.py check-card evidence/control-card-stock-vs-stock-seed-31337-run1.
 uv run fight.py check-card evidence/control-card-stock-vs-stock-seed-31337-run2.json
 ```
 
+The `fight-stdout-*.log` files are the console output of the fights themselves, as the terminal
+printed it: the per-request lines, the two net-repair lines and the saved run directory. They are
+what the demo video shows on screen, so a judge can read the same fight output without running
+anything. `fight-stdout-stock-control-31337.log` holds both control fights and the two stock
+against stock deltas.
+
 Each one exits 0 and prints:
 
 ```text
