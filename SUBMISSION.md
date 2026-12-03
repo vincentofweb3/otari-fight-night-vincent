@@ -273,54 +273,52 @@ These shares measure cost, not quality: to see whether a stage earns its place, 
 `TEAM=team.yml SEED=67890 PRESET=medium ROWS=50 make fight`. Messy file sha256 `76ba97fe5783`. Team file sha256 `00d1b212c177`, stock `13571dac3037`.
 ```
 
-<!-- HUMAN TODO: The three cards above are already pasted from real runs in this environment and
-all three passed `uv run fight.py check-card` with exit code 0. Read them once, and keep them if you
-agree with the numbers. If you rerun a fight before submitting, replace the card with the new one
-and paste its check-card output here.
-Numbers to copy, and where each one lives (all inside the run directory the fight printed as
-`saved run: runs/<timestamp>`; the project-root copy is only the last run):
-- The card itself: `evidence/fight-card-seed-12345-2stage.md` for seed 12345,
-  `evidence/fight-card-seed-67890-2stage.md` for seed 67890 and
-  `evidence/fight-card-seed-31337-2stage-insurance.md` for seed 31337. The same cards are in the
-  public repo, so a judge can check them without this working copy.
-- Seed and row count: the card's "Reproduce" section, which also prints the messy file sha256.
-- Requests served locally, for your team: the "Stock vs your team" table, `Requests served locally`
-  row, "yours" column. It has to read 100%. [VERIFIED: local file AGENTS.md]
-- Stock sha256: the "Reproduce" section, `stock 13571dac3037`. [VERIFIED: local file fightnight/integrity.py]
-- Model digest: the "Integrity" section, `qwen2.5:3b 357c53fb659c`. [VERIFIED: local file fightnight/integrity.py]
-- Answer-key check: the last line of the "Integrity" section, which has to read
-  "no dataset ids or golden rows found in prompts".
-Run the steps in `docs/RUNBOOK.md`; it lists every file and row for every number. -->
+<!-- The three cards above are pasted from real runs on this machine. Each one passes the
+organizer's own gate, `uv run fight.py check-card`, with exit code 0, and the same command on the
+JSON copies in `evidence/` exits 0 for all six cards there: the three submitted ones, the
+ablation and the two stock control runs. Where each number lives: the card's "Reproduce" section
+carries the seed, the row count and the messy file sha256, the "Stock vs your team" table carries
+the net repair, the fixed and broken cells and the "Requests served locally" row, and the
+"Integrity" section carries the referee sha, the model digest, the stock sha and the answer-key
+check. `docs/RUNBOOK.md` lists every file and row for every number. -->
 
 ## 2. Team
 
 Your `team.yml` and every prompt it uses are in the repo. The team sha256 on your card must match
 them. In a few sentences: why did you split the job this way, and which stage made the difference?
 
-<!-- HUMAN TODO: In a few sentences, why did you split the job this way, and which stage made the difference? Use the numbers from your own runs. `docs/SPEC.md` has the architecture and the reasoning.
-Numbers to copy, and where each one lives (in `runs/<run>/fight-card.md`, the scored run):
-- Your net repair and the stock team's, and the delta in points: the "Stock vs your team" table,
-  `Net repair` row, and the headline line above the table.
-- Dirty cells fixed and clean cells broken, for both teams: the same table, `Problems fixed` and
-  `Clean cells broken` rows. The argument in `docs/SPEC.md` is that broken clean cells cancel
-  fixed dirty cells one for one.
-- Which stage did the work: the "Your team, stage by stage" table, the `clean` and `check` rows
-  (requests, rows, seconds, rows lost or garbled), and the "Where the work went" table for prompt
-  tokens and time share per stage.
-- The cost side, if you mention it: `Request seconds`, `Requests`, `Model weights loaded` and
-  `Net repair per GB` rows of the same table.
-Measured answers to "which stage made the difference", from the ablation on the same seed and the
-same messy file, so you can write this from facts:
-- The team without the `check` stage, `team-ablation.yml`, run directory
-  `runs/20261129T211908408945Z`: net repair 32.1%, 33 of 81 fixed, 7 broken, 2611.8 request
-  seconds, 12 requests, against the stock team's 28.4%, so +3.7 points, which is the size of the
-  stock team's own run to run spread on that file.
-- The team with the `check` stage, `team.yml`, run directory `runs/20261130T092759050899Z`: net
-  repair 50.6%, 48 of 81 fixed, 7 broken, 6466.4 request seconds, 24 requests, against the stock
-  team's 24.7%, so +25.9 points.
-- The check stage is worth 15 more fixed cells and no more broken cells, for 2.5 times the request
-  seconds and the same 1.93 GB of weights. [VERIFIED: local file docs/AUDIT.md]
-Do not write a number that is not on a card. -->
+I kept the starter's architecture and changed the prompts, because the scoring is net repair: a
+dirty cell fixed counts one and a clean cell broken counts one against it. So a prompt that
+"cleans" aggressively is punished twice, once for every valid cell it rewrites and once for every
+dirty cell it leaves alone. The stock prompts tell the model to clean the rows; mine tell it to
+repair them minimally: copy every cell that is already valid verbatim, rewrite only what is
+clearly malformed, and leave a questionable cell alone instead of guessing. The measured effect is
+in the broken-cell row: on the three submitted seeds this team broke 7, 0 and 3 clean cells where
+the stock team broke 24, 2 and 1.
+
+The second stage is the `check` stage, and I did not assume it earns its place, I removed it and
+ran the same seed and the same file again (`team-ablation.yml`: the same clean prompt, the same
+model, the same batch 5, with only the `check` stage gone). One stage: 32.1% net repair, 33 of 81
+dirty cells fixed, 7 broken, 12 requests, 2611.8 request seconds. Two stages: 50.6%, 48 of 81
+fixed, 7 broken, 24 requests, 6466.4 request seconds. The stock team in those two fights scored
+28.4% and 24.7%, so the one-stage team is +3.7 points, which is the size of the stock team's own
+run-to-run spread on that file, and the two-stage team is +25.9 points, several times that
+spread. So the check stage is worth 15 more fixed cells and no more broken cells, for 2.5 times
+the request seconds and the same 1.93 GB of weights. That is the receipt for the architecture:
+the second stage does not find new dirt, it catches repairs the first stage got wrong or got
+right in the wrong form.
+
+The cost side is in the same cards and I will not hide it. This team spends 24 requests where the
+stock team spends 12, and its prompts are longer, 48387 prompt tokens against 17570 on the seed
+12345 card, because they carry the rule text, the vendor list and the synonym list. Against that,
+net repair per GB of model weights is 26.2 against the stock team's 12.8 on that same card, the
+cost row reads $0.00 for both teams, and every request on every card was served locally: 100%.
+
+The one place I am behind is the `amount` column on the seed 31337 file, 81.2% against the stock
+team's 93.8%. The prompts leave an amount alone unless the dirty value is unambiguously
+recoverable from the row, and on that file the stock team was willing to normalize more of them.
+That is the weak spot, and it is part of why the entry quotes a range and a control instead of the
+best number. [VERIFIED: local file docs/AUDIT.md]
 
 ## 3. Feedback (the friction log)
 
@@ -495,20 +493,17 @@ Long version:
 Link to your screen recording, up to 3 minutes, with your voice: the fight card, the two
 per-column tables, the ablation, and the friction log.
 
-**Video:** https://youtu.be/lYwxbG8yCKU — "Mozilla Otari fight night Demo-Video" (channel
-`@VINCENTDEV01`), a screen recording with my own voice: the fight card, the two per-column repair
-tables, the `check`-stage ablation, `check-card` printing PASS, and the friction log, shot by shot
-from `docs/DEMO.md` on the machine that produced the cards above. [VERIFIED: local file
-docs/DEMO.md]
+**Video:** https://youtu.be/pZm1WQtp7Gc — "Mozilla Otari fight night || Demo-Video" (channel
+`@VINCENTDEV01`), 2:51, a screen recording with my own voice: the fight output, the fight card,
+the two per-column repair tables, the `check`-stage ablation, `check-card` printing PASS, and the
+friction log, shot by shot from `docs/DEMO.md` on the machine that produced the cards above.
+[VERIFIED: local file docs/DEMO.md]
 
-<!-- HUMAN TODO: the uploaded cut is 4:38 long and the rule is "up to 3 minutes", so trim it to
-3:00 or less, upload that version, and replace the URL above, the one in `README.md` and the one
-in the DoraHacks form with the new one. YouTube cannot shorten a video after the upload, so this
-needs a new upload and a new URL. To get the existing cut from 4:38 to 3:00: drop the opening
-shot, drop the `team.yml` shot, halve the friction-log narration, keep the close to about ten
-seconds, and cut the pauses between shots. Do not cut shot 3, 4, 5 or 7: they carry the card, the
-per-column tables, the ablation and the friction log, which is what the "Show and tell" criterion
-asks the video to show. -->
+<!-- The video is 171 seconds, inside the "up to 3 minutes" rule, and it is public. The previous
+upload, `https://youtu.be/lYwxbG8yCKU`, ran 278 seconds and was replaced by this cut. If the video
+is ever re-cut or re-uploaded, replace the URL above, the one in `README.md` and the one in the
+DoraHacks form with the new one. YouTube cannot shorten a video after the upload, so a new cut
+means a new URL. -->
 
 ## 5. Requirement checklist
 
@@ -518,7 +513,7 @@ is still the human's to do. [VERIFIED: local file README.md]
 | Requirement | Satisfied by | Status |
 |---|---|---|
 | A link to your public GitHub repo, made from this template, with your `team.yml`, every prompt it uses, and `SUBMISSION.md` filled in | `https://github.com/vincentofweb3/otari-fight-night-vincent` at `main`. `team.yml` there hashes to `00d1b212c177`, the team sha256 printed on every submitted card, and the two prompts it references are in the repo | Done. Paste the link in the DoraHacks form |
-| A link to the video, up to 3 minutes, a screen recording with your voice, no AI-generated video | `https://youtu.be/lYwxbG8yCKU`, a screen recording of this machine with my own voice, shot by shot from `docs/DEMO.md` | **HUMAN TODO**: the uploaded cut is 4:38 long and the rule is "up to 3 minutes", so trim it, upload the 3-minute version, and put its URL in section 4 above, in `README.md` and in the form |
+| A link to the video, up to 3 minutes, a screen recording with your voice, no AI-generated video | `https://youtu.be/pZm1WQtp7Gc`, 2:51, a screen recording of this machine with my own voice, shot by shot from `docs/DEMO.md` | Done. The previous 4:38 upload was replaced by this cut |
 | An email address to reach you if you win, in the DoraHacks form and not in the repo | the form | **HUMAN TODO**: put it in the form only. Do not write it in this repository |
 
 No card file has to be uploaded. The two submitted cards, their JSON, and the request log of each

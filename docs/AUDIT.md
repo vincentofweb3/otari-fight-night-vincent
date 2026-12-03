@@ -1051,23 +1051,25 @@ runs/20261201T050704889458Z/fight-log.jsonl] [VERIFIED: local environment check,
 ## The demo video
 
 The entrant recorded the demo on this machine and uploaded it to YouTube:
-`https://youtu.be/lYwxbG8yCKU`, title "Mozilla Otari fight night Demo-Video", author VINCENT,
-channel `@VINCENTDEV01`. The oEmbed record and the watch page both answer, so the video is public
-and unlisted-free. [VERIFIED: https://www.youtube.com/oembed?url=https://youtu.be/lYwxbG8yCKU&format=json]
+`https://youtu.be/pZm1WQtp7Gc`, title "Mozilla Otari fight night || Demo-Video", author VINCENT,
+channel `@VINCENTDEV01`, length 171 seconds, public. The oEmbed record and the watch page both
+answer, and the watch page reports `isPrivate: false`, `isUnlisted: false` and playability
+`OK`. [VERIFIED: https://www.youtube.com/oembed?url=https://youtu.be/pZm1WQtp7Gc&format=json]
 
-Two facts about it, one good and one that needs work.
+Two facts about it, one good and one that needed work.
 
 The good one: it is a real screen recording of this machine. The thumbnail frame is a WSL terminal
 showing this repo's `team.yml` and the `check-card` output, and the shot list it follows is
-`docs/DEMO.md`, so every number on screen comes from a card in `evidence/`. [VERIFIED: local file
-docs/DEMO.md]
+`docs/DEMO.md`, so every number on screen comes from a card in `evidence/` or from the fight
+console output in `evidence/fight-stdout-seed-12345.log`. [VERIFIED: local file docs/DEMO.md]
 
-The one that needs work: the upload runs 278 seconds, 4:38, and the event rule is "up to 3 minutes"
-(180 seconds), which is also the "Show and tell" criterion. YouTube cannot shorten a video after
-the upload, so the cut has to be re-edited and re-uploaded, which means a new URL, which then has
-to replace the one in `SUBMISSION.md` section 4, the one in `README.md` and the one in the
-DoraHacks form. The way to get 4:38 down to 3:00 in the existing cut: drop the opening shot, drop
-the `team.yml` shot, halve the friction-log narration, keep the close to about ten seconds, and
-cut the pauses between shots. Shot 3, 4, 5 and 7 have to stay: they carry the card, the
-per-column tables, the ablation and the friction log, which is what the criterion asks the video
-to show. [VERIFIED: local file README.md] [VERIFIED: local file docs/DEMO.md]
+The one that needed work: the first upload, `https://youtu.be/lYwxbG8yCKU`, ran 278 seconds, 4:38,
+against the event rule of "up to 3 minutes" (180 seconds), which is also the "Show and tell"
+criterion. YouTube cannot shorten a video after the upload, so the cut was re-edited and
+re-uploaded, which produced a new URL, `https://youtu.be/pZm1WQtp7Gc` at 171 seconds. That URL is
+the one in `SUBMISSION.md` section 4, in `README.md` and in the DoraHacks form. The way the
+existing cut was brought down to length: the opening shot and the `team.yml` shot were cut to
+five seconds, the pauses between shots were cut tight, the friction-log narration was halved, and
+the fight output was added from `evidence/fight-stdout-seed-12345.log`, because the submission
+asks for the fight running and `make` is not installed on this laptop, so the scored fights ran as
+`uv run fight.py`. [VERIFIED: local file README.md] [VERIFIED: local file docs/DEMO.md]

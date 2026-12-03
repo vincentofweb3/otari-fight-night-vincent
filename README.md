@@ -30,11 +30,10 @@ every request, taken from the header Otari stamps on each response.
 
 ## This entry
 
-**Video:** https://youtu.be/lYwxbG8yCKU — "Mozilla Otari fight night Demo-Video" (channel
-`@VINCENTDEV01`), a screen recording with my own voice: the fight card, the two per-column repair
-tables, the `check`-stage ablation, `check-card` printing PASS and the friction log. Shot list:
-`docs/DEMO.md`. The uploaded cut runs 4:38; the 3:00 cut is being uploaded, and this link is
-updated when it is up. [VERIFIED: local file docs/DEMO.md]
+**Video:** https://youtu.be/pZm1WQtp7Gc — "Mozilla Otari fight night || Demo-Video" (channel
+`@VINCENTDEV01`), 2:51, a screen recording with my own voice: the fight output, the fight card,
+the two per-column repair tables, the `check`-stage ablation, `check-card` printing PASS and the
+friction log. Shot list: `docs/DEMO.md`. [VERIFIED: local file docs/DEMO.md]
 
 **Repo:** https://github.com/vincentofweb3/otari-fight-night-vincent
 
@@ -329,7 +328,7 @@ The deadline is December 2, 2026, 11:59 PM ET. Submit on
 **This entry's links**
 
 - Public repo: https://github.com/vincentofweb3/otari-fight-night-vincent
-- Video: https://youtu.be/lYwxbG8yCKU (4:38 in the current upload; the 3:00 cut is being uploaded)
+- Video: https://youtu.be/pZm1WQtp7Gc (2:51)
 
 ## More
 
