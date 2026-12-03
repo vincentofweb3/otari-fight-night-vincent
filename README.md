@@ -37,6 +37,8 @@ friction log. Shot list: `docs/DEMO.md`. [VERIFIED: local file docs/DEMO.md]
 
 **Repo:** https://github.com/vincentofweb3/otari-fight-night-vincent
 
+**Logo:** [`docs/logo.png`](docs/logo.png) (1024x1024) and [`docs/logo-wide.png`](docs/logo-wide.png) (1600x900).
+
 **Result** — the same messy file, the same machine, the same fight, against the official stock
 team, on three seeds, with zero failed requests on either side in every one:
 
